@@ -28,8 +28,8 @@ def _card(parent: QWidget, *, enabled: bool = True) -> tuple[QFrame, QVBoxLayout
     card = QFrame(parent)
     card.setObjectName("Card" if enabled else "CardDisabled")
     layout = QVBoxLayout(card)
-    layout.setContentsMargins(18, 14, 18, 14)
-    layout.setSpacing(6)
+    layout.setContentsMargins(22, 18, 22, 18)
+    layout.setSpacing(8)
     return card, layout
 
 
@@ -45,7 +45,7 @@ class ScenarioCenterWidget(QWidget):
         super().__init__(parent)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(28, 20, 28, 20)
-        layout.setSpacing(12)
+        layout.setSpacing(16)
 
         title = QLabel("Scenario Center")
         title.setObjectName("PageTitle")
@@ -53,6 +53,9 @@ class ScenarioCenterWidget(QWidget):
         subtitle = QLabel("Choose the baseline or an independent demand scenario")
         subtitle.setObjectName("PageSubtitle")
         layout.addWidget(subtitle)
+        # Center the scenario cards in the available height instead of
+        # leaving all unused space below them.
+        layout.addStretch(1)
 
         self.scenario_buttons: dict[str, QPushButton] = {}
         self.increase_spins: dict[str, QSpinBox] = {}
@@ -65,11 +68,9 @@ class ScenarioCenterWidget(QWidget):
         # are presented to users.
         self.planned_buttons: list[QPushButton] = []
 
-        # Phase-1 notice (hidden until Launch is pressed)
+        # Compatibility notice (hidden unless a future flow shows it)
         self.notice_label = QLabel(
-            "The live Qt simulation viewer is not migrated yet — "
-            "no simulation has started. The existing Tkinter application "
-            "remains available for live runs."
+            "Choose a scenario above, then run it to open the Live Viewer."
         )
         self.notice_label.setObjectName("Notice")
         self.notice_label.setWordWrap(True)
@@ -101,17 +102,16 @@ class ScenarioCenterWidget(QWidget):
         card_layout.addWidget(desc)
         if configurable:
             demand_row = QHBoxLayout()
-            demand_row.addWidget(QLabel("Demand increase"))
+            demand_row.addWidget(QLabel("Demand Increase (%)"))
             spin = QSpinBox()
             spin.setObjectName(f"{scenario_id}IncreasePercent")
             spin.setRange(1, MAX_INCREASE_PERCENT)
             spin.setValue(DEFAULT_INCREASE_PERCENT)
-            spin.setSuffix(" %")
             demand_row.addWidget(spin)
             demand_row.addStretch(1)
             card_layout.addLayout(demand_row)
             self.increase_spins[scenario_id] = spin
-        button = QPushButton("Run scenario" if configurable else "Run Normal Day (F3)")
+        button = QPushButton("Run scenario" if configurable else "Run Normal Day")
         button.setObjectName("PrimaryButton" if scenario_id == "F3" else "SecondaryButton")
         button.clicked.connect(lambda _checked=False, sid=scenario_id: self._run_scenario(sid))
         card_layout.addWidget(button, alignment=Qt.AlignmentFlag.AlignLeft)
@@ -199,21 +199,17 @@ class SimulationCenterPage(QWidget):
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
+        # City Simulation opens directly on the working Scenario Center.
+        # The legacy LevelCatalogWidget above is retained in this module for
+        # compatibility but is no longer part of the user-facing flow, so no
+        # normal path leads to a "not migrated" dead end for old levels.
         self._stack = QStackedLayout(self)
-        self.catalog = LevelCatalogWidget(self)
         self.center = ScenarioCenterWidget(self)
-        self._stack.addWidget(self.catalog)
         self._stack.addWidget(self.center)
-        self.catalog.level5_requested.connect(self.show_scenario_center)
-        self.catalog.level_not_migrated.connect(self.catalog.show_not_migrated)
-        self.center.back_to_levels.connect(self.show_catalog)
         self.center.open_results.connect(self.open_results)
         self.center.open_comparison.connect(self.open_comparison)
         self.center.launch_live.connect(self.launch_live)
         self._stack.setCurrentWidget(self.center)
-
-    def show_catalog(self) -> None:
-        self._stack.setCurrentWidget(self.catalog)
 
     def show_scenario_center(self) -> None:
         self._stack.setCurrentWidget(self.center)

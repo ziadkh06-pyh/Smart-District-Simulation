@@ -135,10 +135,10 @@ class ResultsPage(QWidget):
         lp = QVBoxLayout(self._list_panel)
         lp.setContentsMargins(10, 10, 10, 10)
         filter_row = QHBoxLayout()
-        filter_row.addWidget(QLabel("Level:"))
+        filter_row.addWidget(QLabel("Simulation:"))
         self._level_ids = [lvl.level_id for lvl in _registry.LEVELS]
         self._filter_combo = QComboBox()
-        self._filter_combo.addItems(["All levels"] + [lvl.display_name for lvl in _registry.LEVELS])
+        self._filter_combo.addItems(["All simulations"] + [lvl.display_name for lvl in _registry.LEVELS])
         self._filter_combo.currentIndexChanged.connect(lambda _i: self._refresh_list())
         filter_row.addWidget(self._filter_combo)
         refresh_btn = QPushButton("Refresh")

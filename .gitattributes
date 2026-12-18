@@ -1,0 +1,5 @@
+# Hash-sensitive SUMO input: the expected SHA-256 for this file in
+# network_profiles.py is computed over LF line endings, so force LF
+# checkout regardless of core.autocrlf. All other hash-verified assets
+# intentionally keep their existing (CRLF-on-Windows) expected hashes.
+smart_district_sumo/v5_adaptive_signals/v5_visual_preview/inputs/busStops.add.xml text eol=lf

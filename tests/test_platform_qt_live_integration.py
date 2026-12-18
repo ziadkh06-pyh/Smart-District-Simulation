@@ -289,6 +289,6 @@ def test_fake_preview_isolation_from_production_page(qapp, network):
     texts = [w.text() for w in fake_page.findChildren(type(fake_page.start_btn))]
     from PySide6.QtWidgets import QLabel
 
-    assert any("FAKE PREVIEW" in w.text() for w in fake_page.findChildren(QLabel))
+    assert any("Preview Mode — No Simulation Running" in w.text() for w in fake_page.findChildren(QLabel))
     assert fake_page.bridge._controller is None
     fake_page.close(); fake_page.deleteLater(); qapp.processEvents()

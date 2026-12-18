@@ -81,12 +81,14 @@ def test_transform_fit_padding_and_roundtrip(qapp):
     min_x, max_x, min_y, max_y = w._bounds
     for wx, wy in [(min_x, min_y), (max_x, min_y), (min_x, max_y), (max_x, max_y)]:
         sx, sy = w.world_to_screen(wx, wy)
-        assert 20 <= sx <= 880 and 20 <= sy <= 580
+        # Fit padding is 14 px (see transit_page._PAD); bounds are relative
+        # to the widget's actual size, which layout may grow beyond 900.
+        assert 12 <= sx <= w.width() - 12 and 12 <= sy <= w.height() - 12
         bx, by = w.screen_to_world(sx, sy)
         assert abs(bx - wx) < 1e-6 and abs(by - wy) < 1e-6
     # southernmost road (min_y edge) maps inside the widget
     _sx, sy_min = w.world_to_screen(min_x, min_y)
-    assert sy_min <= 600 - 20
+    assert sy_min <= w.height() - 12
 
 
 def test_click_selects_nearest_stop_and_filtering(qapp):

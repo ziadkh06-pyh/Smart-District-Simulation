@@ -167,7 +167,7 @@ _HTML = r"""<!DOCTYPE html>
 <main>
   <div class="toolbar">
     <button id="browse-btn">Browse Saved Runs</button>
-    <span id="level-filter-wrap" style="display:none;gap:8px;align-items:center;">Simulation level
+    <span id="level-filter-wrap" style="display:none;gap:8px;align-items:center;">Simulation
       <select id="level-filter"></select></span>
     <span style="flex:1"></span>
   </div>
@@ -298,7 +298,7 @@ function render(p){
     return '<button class="'+(r.run_id===p.selected_run_id?"selected":"")+'" data-run="'+esc(r.run_id)+'">'+esc(r.label)+'</button>';}).join("");
   runs.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){if(bridge)bridge.select_run(b.dataset.run);});});
   var lf=document.getElementById("level-filter");
-  if(lf.options.length===0&&(p.levels||[]).forEach(function(lv,i){var o=document.createElement("option");o.textContent=lv;o.value=lv;lf.appendChild(o);}),lf){lf.value=p.level_filter||"All levels";}
+  if(lf.options.length===0&&(p.levels||[]).forEach(function(lv,i){var o=document.createElement("option");o.textContent=lv;o.value=lv;lf.appendChild(o);}),lf){lf.value=p.level_filter||"All simulations";}
   if(p.error){c.innerHTML='<div class="notice">'+esc(p.error)+'</div>';return;}
   if(!p.view){c.innerHTML='<div class="empty">'+esc(p.empty_text||"No results.")+'</div>';return;}
   var v=p.view, out="";
@@ -410,7 +410,7 @@ class HybridResultsPage(QWidget):
         self._view_cache: dict[str, Any] = {}
         self._current_record = None
         self._current_view: dict[str, Any] | None = None
-        self._level_filter = "All levels"
+        self._level_filter = "All simulations"
         self._web_failed = False
         self._js_ready = False
         self._pending_payload_text: str | None = None
@@ -501,11 +501,16 @@ class HybridResultsPage(QWidget):
             return
         # Push now and again shortly after: the QWebChannel JS object may
         # connect moments after loadFinished, and a missed first push
-        # would leave the dashboard on its loading placeholder.
+        # would leave the dashboard on its loading placeholder. The payload
+        # is built (and serialized) once; the delayed retry redelivers the
+        # identical text instead of rebuilding it from the run store.
         from PySide6.QtCore import QTimer
 
-        self._push_payload(self._build_payload_for_current())
-        QTimer.singleShot(150, lambda: self._push_payload(self._build_payload_for_current()))
+        text = json.dumps(
+            self._build_payload_for_current(), ensure_ascii=False, default=str
+        )
+        self._deliver_payload_text(text)
+        QTimer.singleShot(150, lambda: self._deliver_payload_text(text))
 
     # ── data loading (mirrors native page lifecycle) ───────────────────────
     def _load_records(self) -> list:
@@ -518,7 +523,7 @@ class HybridResultsPage(QWidget):
             return []
 
     def _selected_level_id(self) -> str | None:
-        if self._level_filter == "All levels":
+        if self._level_filter == "All simulations":
             return None
         for lvl in _run_results.LEVEL_BY_ID.values() if hasattr(_run_results, "LEVEL_BY_ID") else []:
             if lvl.display_name == self._level_filter:
@@ -641,9 +646,9 @@ class HybridResultsPage(QWidget):
         try:
             from .results_page import _registry
 
-            return ["All levels"] + [lvl.display_name for lvl in _registry.LEVELS]
+            return ["All simulations"] + [lvl.display_name for lvl in _registry.LEVELS]
         except Exception:
-            return ["All levels"]
+            return ["All simulations"]
 
     def _runs_payload(self) -> list[dict[str, Any]]:
         records = self._filtered_records()
@@ -668,6 +673,10 @@ class HybridResultsPage(QWidget):
 
     def _push_payload(self, payload: dict[str, Any]) -> None:
         text = json.dumps(payload, ensure_ascii=False, default=str)
+        self._deliver_payload_text(text)
+
+    def _deliver_payload_text(self, text: str) -> None:
+        """Emit/deliver already-serialized payload text (latest wins)."""
         self._pending_payload_text = text  # latest wins until JS confirms ready
         if self._bridge is not None:
             self._bridge.payload_ready.emit(text)
@@ -765,7 +774,7 @@ class HybridResultsPage(QWidget):
                 if hero["avg_in_vehicle_s"] is not None:
                     parts.append(f"Average in-vehicle time {format_minutes(hero['avg_in_vehicle_s'])}")
                 if hero["avg_walking_s"] is not None:
-                    parts.append(f"Average walking time {format_minutes(hero['avg_walking_s'])} (Level 5 records)")
+                    parts.append(f"Average walking time {format_minutes(hero['avg_walking_s'])} (simulation records)")
                 if hero["peak_queue"] is not None:
                     parts.append(f"Peak waiting queue {hero['peak_queue']:,.0f} passengers")
                 payload_view["supporting"] = "  ·  ".join(parts)

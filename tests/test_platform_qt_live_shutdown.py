@@ -158,7 +158,7 @@ def test_shell_close_deferred_while_worker_alive_then_auto_closes(qapp, tmp_path
     qapp.processEvents()
     # close was deferred: window still open, pending visible, no finalization yet
     assert win.isVisible()
-    assert "Shutdown pending" in page.status_label.text()
+    assert "Stopping… waiting for the simulation to finish" in page.status_label.text()
     assert finish_calls == []
     # repeated close while pending is an idempotent ignore
     ev = QCloseEvent()

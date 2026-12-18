@@ -57,10 +57,11 @@ def _buttons(widget, text: str) -> list[QPushButton]:
 
 def test_shell_initialization(window):
     assert window.windowTitle() == "Smart District Mobility Lab"
-    # Analytics/comparison pages are lazy (startup performance): they register
-    # in pages on first access/navigation, after which all NAV_ITEMS exist.
+    # Analytics/comparison/reports pages are lazy (startup performance): they
+    # register in pages on first access/navigation, after which all NAV_ITEMS exist.
     _ = window.results_page
     _ = window.comparison_page
+    _ = window.reports_page
     assert set(window.pages) == {pid for pid, _label, _glyph in NAV_ITEMS}
     assert window.current_page_id == "home"
     assert window.minimumWidth() >= 1000
@@ -94,7 +95,9 @@ def test_scenario_center_cards(window, qapp):
     center = page.center
     assert center.launch_button.isEnabled()
     assert center.scenario_id == "F3"
-    assert center.launch_button.text() == "Run Normal Day (F3)"
+    assert center.launch_button.text() == "Run Normal Day"
+    # Internal scenario ID is unchanged by the display-wording cleanup.
+    assert center.scenario_id == "F3"
     assert center.planned_buttons == []
     visible_text = " ".join(w.text() for w in center.findChildren(type(center.launch_button)))
     assert "Morning Rush" not in visible_text and "Evening Rush" not in visible_text
@@ -178,14 +181,16 @@ def test_home_city_simulation_entry_opens_scenario_center(window, qapp):
         widget.text() for widget in [*home.findChildren(QLabel), *home.findChildren(QPushButton)]
         if widget.isVisible()
     )
-    assert "Level 5 — City Simulation" in home_text
+    assert "City Simulation" in home_text
+    assert "Level 5" not in home_text
     assert "Level 1" not in home_text and "Level 4" not in home_text
     home.city_simulation_btn.click()
     qapp.processEvents()
     assert window.current_page_id == "simulation"
+    # City Simulation opens the active Scenario Center workflow directly;
+    # the legacy level catalog is no longer exposed to users.
     assert window.simulation_page.at_scenario_center()
-    assert window.simulation_page.catalog is not None
-    assert not window.simulation_page.catalog.isVisible()
+    assert not hasattr(window.simulation_page, "catalog")
 
 
 def test_launch_opens_viewer_and_starts_selected_scenario(window, qapp):

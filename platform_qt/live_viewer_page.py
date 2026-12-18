@@ -159,7 +159,7 @@ class LiveViewerPage(QWidget):
         toolbar = QHBoxLayout()
         toolbar.setSpacing(8)
         if self._fake_mode:
-            badge = QLabel("FAKE PREVIEW — no simulation")
+            badge = QLabel("Preview Mode — No Simulation Running")
             badge.setObjectName("Pill")  # styled by _VIEWER_STYLE (Blue & Ivory)
             toolbar.addWidget(badge)
         self.scenario_label = QLabel(self._scenario_label_text())
@@ -177,7 +177,7 @@ class LiveViewerPage(QWidget):
         self.stop_btn.setObjectName("SecondaryButton")
         self.stop_btn.clicked.connect(self.bridge.request_stop)
         toolbar.addWidget(self.stop_btn)
-        self.go_dashboard_btn = QPushButton("Go to Dashboard")
+        self.go_dashboard_btn = QPushButton("View Run Results")
         self.go_dashboard_btn.setObjectName("SecondaryButton")
         self.go_dashboard_btn.clicked.connect(self._on_go_to_dashboard)
         toolbar.addWidget(self.go_dashboard_btn)
@@ -216,11 +216,12 @@ class LiveViewerPage(QWidget):
         split.addWidget(self.map_widget, stretch=1)
 
         side = QVBoxLayout()
+        side.setSpacing(10)
         stats_frame = QFrame()
         stats_frame.setObjectName("Card")
         stats_layout = QVBoxLayout(stats_frame)
-        stats_layout.setContentsMargins(14, 12, 14, 12)
-        stats_layout.setSpacing(8)
+        stats_layout.setContentsMargins(16, 14, 16, 14)
+        stats_layout.setSpacing(10)
         title = QLabel("Live Statistics")
         title.setObjectName("SectionTitle")
         stats_layout.addWidget(title)
@@ -260,6 +261,7 @@ class LiveViewerPage(QWidget):
             stats_layout.addLayout(row)
             self._passenger_labels[key] = value
 
+        stats_layout.addSpacing(6)
         line_heading = QLabel("Active Buses by Line")
         line_heading.setObjectName("SectionTitle")
         stats_layout.addWidget(line_heading)
@@ -278,13 +280,14 @@ class LiveViewerPage(QWidget):
             stats_layout.addLayout(row)
             self._bus_line_labels[line] = value
 
+        stats_layout.addSpacing(6)
         self._stat_labels: dict[str, QLabel] = {}
         for key, label in (
             ("sim_time", "Simulation time"),
             ("cars", "Active cars"),
             ("buses", "Active buses"),
             ("walking", "Walking persons"),
-            ("throughput", "Inserted / Arrived"),
+            ("throughput", "Trips Started / Finished"),
             ("car_speed", "Mean car speed"),
             ("car_wait", "Mean car wait"),
         ):
@@ -305,8 +308,8 @@ class LiveViewerPage(QWidget):
         layers_frame = QFrame()
         layers_frame.setObjectName("Card")
         layers_layout = QVBoxLayout(layers_frame)
-        layers_layout.setContentsMargins(14, 12, 14, 12)
-        layers_layout.setSpacing(6)
+        layers_layout.setContentsMargins(16, 14, 16, 14)
+        layers_layout.setSpacing(8)
         layers_layout.addWidget(QLabel("Layers"))
         self._layer_checks: dict[str, QCheckBox] = {}
         for key, label in (
@@ -328,7 +331,7 @@ class LiveViewerPage(QWidget):
 
         # ── bottom row: camera actions + sim-time readout ──────────────────
         bottom = QHBoxLayout()
-        self.sim_time_label = QLabel("t = 0.0 s")
+        self.sim_time_label = QLabel("Simulation Time: 0.0 s")
         self.sim_time_label.setStyleSheet("font-family: Consolas; font-weight: 700;")
         self.sim_time_label.setMinimumWidth(120)
         bottom.addWidget(self.sim_time_label)
@@ -606,46 +609,62 @@ class LiveViewerPage(QWidget):
         self.map_widget.set_options(**mapping[key])
 
     # ── snapshot-driven updates (clock + stats from the same snapshot) ─────
+    @staticmethod
+    def _set_text_if_changed(label: QLabel, text: str) -> None:
+        """Set label text only when it actually changes.
+
+        Snapshot handling runs at simulation rate; re-setting identical
+        strings forces needless layout/polish work in Qt. Values and
+        formatting are unchanged — only redundant updates are skipped.
+        """
+        if label.text() != text:
+            label.setText(text)
+
     def _set_clock_displays(self, sim_time_s: float) -> None:
-        self.clock_label.setText(_clock.virtual_clock_text(sim_time_s, self._end_s))
+        self._set_text_if_changed(
+            self.clock_label, _clock.virtual_clock_text(sim_time_s, self._end_s)
+        )
         glyph, word, color = _clock.environment_state(sim_time_s, self._end_s)
-        self.env_icon_label.setText(glyph)
-        self.env_icon_label.setStyleSheet(f"font-size: 16px; font-weight: 700; color: {color};")
-        self.env_label.setText(word)
+        # Glyph/colour are a pure function of the Day/Sunset/Night word, so
+        # an unchanged word means the icon and its stylesheet are unchanged.
+        if self.env_label.text() != word:
+            self.env_icon_label.setText(glyph)
+            self.env_icon_label.setStyleSheet(f"font-size: 16px; font-weight: 700; color: {color};")
+            self.env_label.setText(word)
 
     def _on_snapshot(self, snap: Any) -> None:
         self.map_widget.set_snapshot(snap)
         sim_time = float(getattr(snap, "sim_time_s", 0.0) or 0.0)
         self.map_widget.set_virtual_time(sim_time, self._end_s)
         self._set_clock_displays(sim_time)
-        self.sim_time_label.setText(f"t = {sim_time:.1f} s")
-        self._stat_labels["sim_time"].setText(f"{sim_time:.1f} s")
+        self._set_text_if_changed(self.sim_time_label, f"Simulation Time: {sim_time:.1f} s")
+        self._set_text_if_changed(self._stat_labels["sim_time"], f"{sim_time:.1f} s")
         cars = getattr(snap, "active_cars", None)
-        self._stat_labels["cars"].setText(f"{cars}" if isinstance(cars, int) else "—")
+        self._set_text_if_changed(self._stat_labels["cars"], f"{cars}" if isinstance(cars, int) else "—")
         buses = getattr(snap, "active_buses", None)
-        self._stat_labels["buses"].setText(f"{buses}" if isinstance(buses, int) else "—")
+        self._set_text_if_changed(self._stat_labels["buses"], f"{buses}" if isinstance(buses, int) else "—")
         walking = getattr(snap, "walking_persons", None)
-        self._stat_labels["walking"].setText(f"{len(walking)}" if walking is not None else "—")
+        self._set_text_if_changed(self._stat_labels["walking"], f"{len(walking)}" if walking is not None else "—")
         ins, arr = getattr(snap, "inserted_total", None), getattr(snap, "arrived_total", None)
-        self._stat_labels["throughput"].setText(f"{ins} / {arr}" if isinstance(ins, int) and isinstance(arr, int) else "—")
+        self._set_text_if_changed(self._stat_labels["throughput"], f"{ins} / {arr}" if isinstance(ins, int) and isinstance(arr, int) else "—")
         spd = getattr(snap, "car_mean_speed_mps", None)
-        self._stat_labels["car_speed"].setText(f"{spd:.2f} m/s" if isinstance(spd, (int, float)) else "—")
+        self._set_text_if_changed(self._stat_labels["car_speed"], f"{spd:.2f} m/s" if isinstance(spd, (int, float)) else "—")
         wait = getattr(snap, "car_mean_wait_s", None)
-        self._stat_labels["car_wait"].setText(f"{wait:.2f} s" if isinstance(wait, (int, float)) else "—")
+        self._set_text_if_changed(self._stat_labels["car_wait"], f"{wait:.2f} s" if isinstance(wait, (int, float)) else "—")
 
         passengers = getattr(snap, "passengers", None)
         waiting = getattr(passengers, "waiting_pax", None) if passengers is not None else None
         onboard = getattr(passengers, "onboard_pax", None) if passengers is not None else None
         waiting = waiting if isinstance(waiting, int) and not isinstance(waiting, bool) and waiting >= 0 else None
         onboard = onboard if isinstance(onboard, int) and not isinstance(onboard, bool) and onboard >= 0 else None
-        self._passenger_labels["waiting"].setText(str(waiting) if waiting is not None else "—")
-        self._passenger_labels["onboard"].setText(str(onboard) if onboard is not None else "—")
-        self.passenger_total_label.setText(str(waiting + onboard) if waiting is not None and onboard is not None else "—")
+        self._set_text_if_changed(self._passenger_labels["waiting"], str(waiting) if waiting is not None else "—")
+        self._set_text_if_changed(self._passenger_labels["onboard"], str(onboard) if onboard is not None else "—")
+        self._set_text_if_changed(self.passenger_total_label, str(waiting + onboard) if waiting is not None and onboard is not None else "—")
 
         vehicles = getattr(snap, "vehicles", None)
         if vehicles is None:
             for value in self._bus_line_labels.values():
-                value.setText("—")
+                self._set_text_if_changed(value, "—")
         else:
             counts = {line: 0 for line in self._bus_line_labels}
             for vehicle in vehicles:
@@ -657,11 +676,11 @@ class LiveViewerPage(QWidget):
                         counts[line] += 1
                         break
             for line, count in counts.items():
-                self._bus_line_labels[line].setText(str(count))
+                self._set_text_if_changed(self._bus_line_labels[line], str(count))
 
     def show_shutdown_pending(self) -> None:
         """Visible shutdown-pending state (worker still terminating)."""
-        self.status_label.setText("Shutdown pending — waiting for worker to terminate…")
+        self.status_label.setText("Stopping… waiting for the simulation to finish")
 
     def _on_terminal(self, outcome: str, detail: str) -> None:
         self._last_terminal_detail = detail

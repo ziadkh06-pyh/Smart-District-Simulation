@@ -93,7 +93,11 @@ class LiveControllerBridge(QObject):
     # worker is still alive. No terminal state is published yet.
     shutdown_pending = Signal(str)
 
-    _POLL_MS = 40
+    # ~60 Hz polling: the worker publishes a snapshot per simulation step
+    # (every ~14 ms wall at 5x); latest-wins identity dedup in _poll keeps
+    # consumption lossless at 1x while avoiding multi-second vehicle jumps
+    # at higher speeds that a 40 ms poll caused (measured: 3 sim-s/frame).
+    _POLL_MS = 16
 
     def __init__(
         self,
@@ -303,6 +307,14 @@ class LiveControllerBridge(QObject):
     def _finish_stop(self, seq: int, cleanup: Any, exc: BaseException | None) -> None:
         if seq != self._run_seq or self._terminal_published:
             return
+
+        # The queued signal can reach the UI thread just before the
+        # watcher thread returns. Join it before publishing terminal state
+        # so worker_alive is authoritative immediately after STOPPED/ERROR.
+        watcher = self._watcher
+        if watcher is not None and watcher is not threading.current_thread():
+            watcher.join()
+
         self._last_cleanup = cleanup
         if exc is not None:
             outcome = TerminalOutcome(

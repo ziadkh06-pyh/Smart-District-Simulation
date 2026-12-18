@@ -1,7 +1,7 @@
 """Transit Network Explorer (PySide6 port, Phase 2).
 
 Preserves the approved Tkinter explorer behaviour: real lane-geometry
-routes/stops from the shared loader, fit-to-bounds map (26 px padding),
+routes/stops from the shared loader, fit-to-bounds map (14 px padding),
 click-to-select stops, route filtering via chips, collision-aware labels,
 paired-stop render offsets, and the same side-panel hierarchy. No pan or
 zoom in this phase (fit-only, as in the Tkinter original).
@@ -47,7 +47,7 @@ station_display_name = _transit_data.station_display_name
 _transit_data._ensure_viewer_path()
 from network_profiles import NETWORK_PROFILES  # noqa: E402
 
-_PAD = 26.0
+_PAD = 14.0
 _LABEL_FONT = QFont("Segoe UI", 10, QFont.Weight.Bold)
 _SMALL_FONT = QFont("Segoe UI", 9)
 
@@ -81,7 +81,7 @@ class TransitMapWidget(QWidget):
         self.update()
 
     def compute_transform(self, width: float, height: float, bounds: tuple[float, float, float, float]) -> tuple[float, float, float]:
-        """(scale, off_x, off_y) fitting bounds with 26 px padding."""
+        """(scale, off_x, off_y) fitting bounds with padding on every side."""
         min_x, max_x, min_y, max_y = bounds
         span_x = max(1.0, max_x - min_x)
         span_y = max(1.0, max_y - min_y)
@@ -395,7 +395,7 @@ class TransitNetworkPageQt(QWidget):
 
         panel_scroll = QScrollArea()
         panel_scroll.setWidgetResizable(True)
-        panel_scroll.setFixedWidth(348)
+        panel_scroll.setFixedWidth(324)
         panel_scroll.setFrameShape(QFrame.Shape.NoFrame)
         panel_scroll.setStyleSheet("background: #202A34;")
         self._panel_body = QWidget()

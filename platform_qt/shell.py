@@ -23,7 +23,6 @@ from PySide6.QtWidgets import (
 
 from . import theme
 from .scenario_center import SimulationCenterPage
-from .results_page import ResultsPage
 from .results_hybrid_page import HybridResultsPage
 from .transit_page import TransitNetworkPageQt
 from ._bundle import load_viewer_module
@@ -31,6 +30,7 @@ from .live_viewer_page import LiveViewerPage
 from .live_recorder import make_production_recorder
 from .live_production import make_production_controller_factory
 from .scenario_comparison_page import ScenarioComparisonPage
+from .reports_export_page import ReportsExportPage
 
 # (page_id, rail label, glyph) — mirrors the Tkinter rail order/labels.
 NAV_ITEMS = (
@@ -42,33 +42,10 @@ NAV_ITEMS = (
     ("reports", "Reports & Export", "⎙"),
 )
 
-PAGE_TEXTS = {
-    "home": (
-        "Home",
-        "Smart District Mobility Lab — unified urban simulation platform.",
-        "Open City Simulation, explore the transit network, or review saved results.",
-    ),
-    "transit": (
-        "Transit Network",
-        "District bus network preview — no simulation running.",
-        "The interactive transit network explorer will be migrated in a later phase.",
-    ),
-    "analytics": (
-        "Run Results",
-        "Post-simulation analytics from persisted run records.",
-        "The results dashboard will be migrated in a later phase.",
-    ),
-    "comparison": (
-        "Scenario Comparison",
-        "Numeric comparison of completed High Passenger and High Car Demand runs.",
-        "Compares saved matching configurations without rerunning either simulation.",
-    ),
-    "reports": (
-        "Reports & Export",
-        "Report bundles for saved runs.",
-        "Report generation is not part of this phase.",
-    ),
-}
+# Placeholder copy for pages that are not implemented yet. All current
+# destinations are implemented and carry their own titles, so this is empty;
+# add an entry only alongside a genuinely unfinished PlaceholderPage.
+PAGE_TEXTS: dict[str, tuple[str, str, str]] = {}
 
 
 class PlaceholderPage(QWidget):
@@ -103,7 +80,7 @@ class HomePage(QWidget):
         super().__init__(parent)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(28, 20, 28, 20)
-        layout.setSpacing(10)
+        layout.setSpacing(16)
         title = QLabel("Smart District Mobility Lab")
         title.setObjectName("PageTitle")
         layout.addWidget(title)
@@ -114,9 +91,9 @@ class HomePage(QWidget):
         city_card = QFrame()
         city_card.setObjectName("Card")
         city_layout = QVBoxLayout(city_card)
-        city_layout.setContentsMargins(24, 22, 24, 22)
-        city_layout.setSpacing(10)
-        city_title = QLabel("Level 5 — City Simulation")
+        city_layout.setContentsMargins(28, 26, 28, 26)
+        city_layout.setSpacing(14)
+        city_title = QLabel("City Simulation")
         city_title.setObjectName("PageTitle")
         city_layout.addWidget(city_title)
         city_description = QLabel(
@@ -135,9 +112,11 @@ class HomePage(QWidget):
 
         self._nav_buttons: dict[str, QPushButton] = {}
         row = QHBoxLayout()
+        row.setSpacing(10)
         for page_id, label in (
             ("transit", "Explore Transit Network"),
             ("analytics", "View Run Results"),
+            ("comparison", "Compare Scenarios"),
         ):
             btn = QPushButton(label)
             btn.setObjectName("SecondaryButton")
@@ -205,7 +184,7 @@ class SmartDistrictQtWindow(QMainWindow):
             self._nav_group.addButton(btn)
             rail_layout.addWidget(btn)
         rail_layout.addStretch(1)
-        status = QLabel("Level 5 SUMO\nIntegrated")
+        status = QLabel("Live Traffic Simulation (SUMO)")
         status.setObjectName("CaptionText")
         rail_layout.addWidget(status)
         root_layout.addWidget(rail)
@@ -225,8 +204,8 @@ class SmartDistrictQtWindow(QMainWindow):
         # cost ~0.25s each at startup); properties below create them on demand.
         self._results_page: HybridResultsPage | None = None
         self._comparison_page: ScenarioComparisonPage | None = None
-        for page_id in ("reports",):
-            self._add_page(page_id, PlaceholderPage(page_id, self))
+        # Reports & Export is implemented (CSV export page) and also lazy.
+        self._reports_page: ReportsExportPage | None = None
         # Scenario Center internal navigation -> shell destinations
         self.simulation_page.open_results.connect(lambda: self.navigate("analytics"))
         self.simulation_page.open_comparison.connect(lambda: self.navigate("comparison"))
@@ -275,6 +254,19 @@ class SmartDistrictQtWindow(QMainWindow):
     @comparison_page.setter
     def comparison_page(self, value) -> None:
         self._comparison_page = value
+
+    @property
+    def reports_page(self) -> ReportsExportPage:
+        """Reports & Export page (CSV export), constructed on first use."""
+        if self._reports_page is None:
+            page = ReportsExportPage(self)
+            self._reports_page = page
+            self._add_page("reports", page)
+        return self._reports_page
+
+    @reports_page.setter
+    def reports_page(self, value) -> None:
+        self._reports_page = value
 
     _SCROLL_PAGE_IDS = frozenset({"home", "simulation"})
 
@@ -431,6 +423,8 @@ class SmartDistrictQtWindow(QMainWindow):
             _ = self.results_page  # lazy-create + register in the stack
         elif page_id == "comparison":
             _ = self.comparison_page
+        elif page_id == "reports":
+            _ = self.reports_page
         if page_id not in self.pages:
             raise KeyError(f"Unknown workspace {page_id!r}")
         self.current_page_id = page_id

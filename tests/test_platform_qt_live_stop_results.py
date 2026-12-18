@@ -293,7 +293,7 @@ def test_slow_cleanup_pending_visible_no_terminal_until_dead(qapp, tmp_path, mon
         page.start_btn.click()
         assert _pump(qapp, lambda: page.state == "RUNNING")
         page.stop_btn.click()
-        assert _pump(qapp, lambda: "Shutdown pending" in page.status_label.text())
+        assert _pump(qapp, lambda: "Stopping… waiting for the simulation to finish" in page.status_label.text())
         assert page.state == "STOPPING"
         assert finals == []  # nothing persisted/navigated while worker alive
         assert page.bridge.worker_alive

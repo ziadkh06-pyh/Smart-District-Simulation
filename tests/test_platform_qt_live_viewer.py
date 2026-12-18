@@ -84,7 +84,7 @@ def test_construction_initial_idle_state_and_fake_badge(page):
     assert page.clock_label.text() == "06:00 AM"
     assert page.env_label.text() == "Day"
     texts = [w.text() for w in page.findChildren(QLabel)]
-    assert any("FAKE PREVIEW" in t for t in texts)
+    assert any("Preview Mode — No Simulation Running" in t for t in texts)
 
 
 def test_start_pause_resume_stop_transitions(page, qapp):
@@ -141,7 +141,7 @@ def test_clock_and_env_derived_from_snapshot(page, qapp, network):
     qapp.processEvents()
     assert page.clock_label.text() == "02:00 PM"
     assert page.env_label.text() == "Day"
-    assert page.sim_time_label.text() == "t = 3600.0 s"
+    assert page.sim_time_label.text() == "Simulation Time: 3600.0 s"
     assert page._stat_labels["sim_time"].text() == "3600.0 s"
     assert page._stat_labels["cars"].text() == "2"
     assert page._stat_labels["buses"].text() == "1"
@@ -299,7 +299,7 @@ def test_stage41_blue_ivory_chrome_and_no_amber(page, qapp):
     assert "#FBBF24" not in page.clock_label.styleSheet()
     # fake badge still present and blue-styled via Pill rule
     texts = [w.text() for w in page.findChildren(QLabel)]
-    assert any("FAKE PREVIEW" in t for t in texts)
+    assert any("Preview Mode — No Simulation Running" in t for t in texts)
     # global Phase 1-3 theme untouched by the viewer-local override
     from platform_qt import theme as _theme
 
