@@ -946,7 +946,13 @@ class SumoLiveController:
             )
 
         try:
-            res = run_supervised_sumo(cmd, end_time=float(self.end_s), on_step=on_step)
+            res = run_supervised_sumo(
+                cmd,
+                end_time=float(self.end_s),
+                on_step=on_step,
+                stdout_path=self.run_dir / "sumo.stdout.log",
+                stderr_path=self.run_dir / "sumo.stderr.log",
+            )
             with self._lock:
                 self._last_run_result = res
                 self._last_cleanup = res.cleanup

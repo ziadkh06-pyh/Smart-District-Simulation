@@ -142,8 +142,11 @@ def run_supervised_sumo(
     conn_label = label or f"sumo_{use_port}"
     full_cmd = list(sumo_cmd) + ["--remote-port", str(use_port)]
 
-    out_fh = stdout_path.open("w", encoding="utf-8") if stdout_path else subprocess.PIPE
-    err_fh = stderr_path.open("w", encoding="utf-8") if stderr_path else subprocess.PIPE
+    # Never leave SUMO attached to an unread PIPE: a full OS pipe can block
+    # the child process and freeze simulation time. Production passes log
+    # paths; other callers safely discard output unless they opt into capture.
+    out_fh = stdout_path.open("w", encoding="utf-8") if stdout_path else subprocess.DEVNULL
+    err_fh = stderr_path.open("w", encoding="utf-8") if stderr_path else subprocess.DEVNULL
 
     t0 = time.perf_counter()
     proc: subprocess.Popen[str] | None = None

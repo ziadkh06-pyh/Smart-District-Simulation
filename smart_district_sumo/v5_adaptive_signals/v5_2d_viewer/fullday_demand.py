@@ -1,4 +1,4 @@
-"""Full-day dynamic demand generation (isolated, not wired into production).
+"""Full-day dynamic demand generation for the Qt Level 5 demand scenarios.
 
 Car side: fixed-count inverse-CDF sampling from the approved smooth
 piecewise-linear daily profile. Totals are exact by construction
@@ -11,8 +11,8 @@ integral 1.0 over the window). This module only adds accounting-rate
 helpers over the existing tracker fields; conservation logic in the
 tracker is untouched.
 
-Nothing in this module is referenced by the production viewer/worker
-defaults: car generation writes new files, passenger profile is opt-in.
+The High Car Demand production path writes generated additions to a
+run-specific file; the accepted F3 route asset remains read-only.
 """
 
 from __future__ import annotations
@@ -143,6 +143,14 @@ def generate_incremental_car_demand_from_baseline(
         source_id = str(source_vehicle.attrib.get("id", f"trip{index}"))
         vehicle.set("id", f"HC{index:06d}_{source_id}")
         additions.append(vehicle)
+
+    # SUMO expects route entries to be ordered by departure time.
+    # Python's sort is stable, so vehicles with equal departure times retain
+    # their sampled relative order.
+    additions[:] = sorted(
+        list(additions),
+        key=lambda vehicle: float(vehicle.attrib["depart"]),
+    )
 
     target = Path(output_xml)
     target.parent.mkdir(parents=True, exist_ok=True)

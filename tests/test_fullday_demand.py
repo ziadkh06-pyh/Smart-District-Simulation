@@ -93,6 +93,8 @@ def test_incremental_car_demand_isolated_and_scaled_from_baseline(tmp_path):
     )
     root = ET.parse(output).getroot()
     additions = list(root.findall("vehicle"))
+    departures = [float(vehicle.attrib["depart"]) for vehicle in additions]
+    assert departures == sorted(departures)
 
     assert meta["baseline_vehicle_count"] == 1515
     assert meta["added_vehicle_count"] == round(1515 * 0.5)
