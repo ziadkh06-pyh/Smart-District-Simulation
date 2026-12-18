@@ -1,0 +1,33 @@
+<additional>
+    <!-- J5 approach lane-area detectors [len-80.00, len] downstream of BS08, BS02, BS12 -->
+    <laneAreaDetector id="det_J5_app_R01_0" lane="R01_J6_J5_0" pos="349.20" endPos="429.20" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J5_app_R01_1" lane="R01_J6_J5_1" pos="349.20" endPos="429.20" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J5_app_R07_0" lane="R07_J7_J5_0" pos="305.07" endPos="385.07" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J5_app_R03_0" lane="R03_J9_J5_0" pos="229.20" endPos="309.20" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J5_app_R03_1" lane="R03_J9_J5_1" pos="229.20" endPos="309.20" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J5_app_R05_0" lane="R05_J2_J5_0" pos="202.11" endPos="282.11" period="1.0" file="det_j5_j10_out.xml"/>
+
+    <!-- J5 receiving-link exit spillback detectors [0.00, 40.00] -->
+    <laneAreaDetector id="det_J5_exit_R03_0" lane="R03_J5_J9_0" pos="0.00" endPos="40.00" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J5_exit_R03_1" lane="R03_J5_J9_1" pos="0.00" endPos="40.00" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J5_exit_R05_0" lane="R05_J5_J2_0" pos="0.00" endPos="40.00" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J5_exit_R07_0" lane="R07_J5_J7_0" pos="0.00" endPos="40.00" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J5_exit_R01_0" lane="R01_J5_J6_0" pos="0.00" endPos="40.00" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J5_exit_R01_1" lane="R01_J5_J6_1" pos="0.00" endPos="40.00" period="1.0" file="det_j5_j10_out.xml"/>
+
+    <!-- J10 approach lane-area detectors [len-80.00, len] downstream of BS15, BS20 -->
+    <laneAreaDetector id="det_J10_app_R02_0" lane="R02_J9_J10_0" pos="349.20" endPos="429.20" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J10_app_R02_1" lane="R02_J9_J10_1" pos="349.20" endPos="429.20" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J10_app_R10_0" lane="R10_J12_J10_0" pos="302.70" endPos="382.70" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J10_app_R04_0" lane="R04_J6_J10_0" pos="229.20" endPos="309.20" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J10_app_R04_1" lane="R04_J6_J10_1" pos="229.20" endPos="309.20" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J10_app_R12_0" lane="R12_J14_J10_0" pos="144.19" endPos="224.19" period="1.0" file="det_j5_j10_out.xml"/>
+
+    <!-- J10 receiving-link exit spillback detectors [0.00, 40.00] -->
+    <laneAreaDetector id="det_J10_exit_R04_0" lane="R04_J10_J6_0" pos="0.00" endPos="40.00" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J10_exit_R04_1" lane="R04_J10_J6_1" pos="0.00" endPos="40.00" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J10_exit_R10_0" lane="R10_J10_J12_0" pos="0.00" endPos="40.00" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J10_exit_R12_0" lane="R12_J10_J14_0" pos="0.00" endPos="40.00" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J10_exit_R02_0" lane="R02_J10_J9_0" pos="0.00" endPos="40.00" period="1.0" file="det_j5_j10_out.xml"/>
+    <laneAreaDetector id="det_J10_exit_R02_1" lane="R02_J10_J9_1" pos="0.00" endPos="40.00" period="1.0" file="det_j5_j10_out.xml"/>
+</additional>

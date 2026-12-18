@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- Smart District V4.2 Approved Bus Fleet & Routes (V2.7.3 + V4.1.1 Reconciled) -->
+    <!-- 12 m rigid bus, max 50 km/h (13.89 m/s), capacity 80 pax, deterministic V4.2 baseline -->
+    <vType id="smart_bus" vClass="bus" length="12.0" width="2.55" minGap="2.5" accel="1.2" decel="3.5" maxSpeed="13.89" personCapacity="80" sigma="0.0" color="1,0.65,0">
+        <param key="has.rerouting.device" value="false"/>
+    </vType>
+
+    <!-- B1 Bidirectional Round-Trip via J4 and J11 Roundabouts (10 stops/cycle x 5 cycles: 1 + repeat="4") -->
+    <route id="route_B1_RT" repeat="4" edges="
+        R09_J11_J11t R09_J11t_J9 R03_J9_J5 R01_J5_J6 R06_J6_J3 R15_J3_J4t R15_J4t_J4
+        J4_c_W_SE J4_c_SE_N J4_c_N_W
+        R15_J4_J4t R15_J4t_J3 R06_J3_J6 R01_J6_J5 R03_J5_J9 R09_J9_J11t R09_J11t_J11
+        J11_c_E_NW J11_c_NW_S J11_c_S_E">
+        <stop busStop="BS01" duration="145" parking="true"/>
+        <stop busStop="BS02" duration="25"/>
+        <stop busStop="BS03" duration="25"/>
+        <stop busStop="BS04" duration="25"/>
+        <stop busStop="BS05" duration="25"/>
+        <stop busStop="BS06" duration="145" parking="true"/>
+        <stop busStop="BS07" duration="25"/>
+        <stop busStop="BS08" duration="25"/>
+        <stop busStop="BS09" duration="25"/>
+        <stop busStop="BS10" duration="25"/>
+    </route>
+
+    <!-- B2 Cross-District Clockwise Loop (10 stops/cycle x 5 cycles: 1 + repeat="4") -->
+    <route id="route_B2_Loop" repeat="4" edges="
+        R13_J1_J2 R05_J2_J5 R01_J5_J6 R08_J6_J8 R17_J8_J12 R10_J12_J10 R02_J10_J9
+        R09_J9_J11t R09_J11t_J11 J11_c_E_NW R21_J11_J7 R22_J7_J1">
+        <stop busStop="BS11" duration="205" parking="true"/>
+        <stop busStop="BS12" duration="25"/>
+        <stop busStop="BS03" duration="25"/>
+        <stop busStop="BS13" duration="25"/>
+        <stop busStop="BS14" duration="25"/>
+        <stop busStop="BS15" duration="25"/>
+        <stop busStop="BS16" duration="25"/>
+        <stop busStop="BS10" duration="25"/>
+        <stop busStop="BS17" duration="25"/>
+        <stop busStop="BS18" duration="25"/>
+    </route>
+
+    <!-- B3 South-Core-NE Counter-Clockwise Loop (8 stops/cycle x 5 cycles: 1 + repeat="4") -->
+    <route id="route_B3_Loop" repeat="4" edges="
+        R19_J13_J14 R12_J14_J10 R04_J10_J6 R06_J6_J3 R14_J3_J2 R05_J2_J5 R03_J5_J9 R11_J9_J13">
+        <stop busStop="BS19" duration="205" parking="true"/>
+        <stop busStop="BS20" duration="25"/>
+        <stop busStop="BS21" duration="25"/>
+        <stop busStop="BS04" duration="25"/>
+        <stop busStop="BS22" duration="25"/>
+        <stop busStop="BS12" duration="25"/>
+        <stop busStop="BS09" duration="25"/>
+        <stop busStop="BS23" duration="25"/>
+    </route>
+
+    <!-- 6-Bus Approved Scheduled Fleet sorted strictly by departure time (2 + 2 + 2; BS12 sync offset +7.60 min = 456s) -->
+    <vehicle id="B1_1" type="smart_bus" route="route_B1_RT"   depart="0"   departLane="0" departPos="0"/>
+    <vehicle id="B2_1" type="smart_bus" route="route_B2_Loop" depart="0"   departLane="0" departPos="0"/>
+    <vehicle id="B1_2" type="smart_bus" route="route_B1_RT"   depart="450" departLane="0" departPos="0"/>
+    <vehicle id="B3_1" type="smart_bus" route="route_B3_Loop" depart="456" departLane="0" departPos="0"/>
+    <vehicle id="B2_2" type="smart_bus" route="route_B2_Loop" depart="480" departLane="0" departPos="0"/>
+    <vehicle id="B3_2" type="smart_bus" route="route_B3_Loop" depart="936" departLane="0" departPos="0"/>
+</routes>

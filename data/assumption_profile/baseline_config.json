@@ -1,0 +1,56 @@
+{
+  "simulation": {
+    "duration_min": 180,
+    "sampling_interval_min": 0.5,
+    "base_seed": 142,
+    "num_repeats": 10
+  },
+  "fleet": {
+    "fleet_size": 6,
+    "bus_capacity": 80,
+    "operating_speed_kmh": 30,
+    "terminal_layover_min": 10,
+    "initial_positions": [
+      0,
+      0,
+      0,
+      19,
+      19,
+      19
+    ],
+    "departure_schedule_min": [
+      0,
+      10,
+      20,
+      0,
+      10,
+      20
+    ]
+  },
+  "dwell": {
+    "base_dwell_s": 25,
+    "boarding_time_per_passenger_s": 3,
+    "alighting_time_per_passenger_s": 2,
+    "door_count": 2
+  },
+  "demand": {
+    "arrival_distribution": "poisson",
+    "arrival_rates_per_min": {
+      "ST01": {
+        "outbound": 0.12
+      },
+      "ST20": {
+        "inbound": 0.12
+      }
+    },
+    "od_matrix": {
+      "ST01": {
+        "ST20": 1
+      },
+      "ST20": {
+        "ST01": 1
+      }
+    },
+    "terminal_boarding_policy": "at_departure"
+  }
+}

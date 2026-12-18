@@ -1,0 +1,40 @@
+{
+  "apply_order_for_s5": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "scenarios": {
+    "S0": {
+      "deltas": {},
+      "name": "Baseline"
+    },
+    "S1": {
+      "deltas": "[PENDING_TEAM_LEADER_APPROVAL]",
+      "name": "Signal Priority"
+    },
+    "S2": {
+      "deltas": "[PENDING_TEAM_LEADER_APPROVAL]",
+      "name": "Dedicated Bus Lane"
+    },
+    "S3": {
+      "deltas": "[PENDING_TEAM_LEADER_APPROVAL]",
+      "name": "Increased Bus Fleet"
+    },
+    "S4": {
+      "deltas": "[PENDING_TEAM_LEADER_APPROVAL]",
+      "name": "Electronic Payment"
+    },
+    "S5": {
+      "compose_from": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "conflict_resolution_rule": "[PENDING_TEAM_LEADER_APPROVAL]",
+      "name": "Combined S1-S4"
+    }
+  }
+}

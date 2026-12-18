@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <!-- Smart District V4.2 Bus Stops (Verbatim from V4.1.1 Reconciled Specification) -->
+    <!-- 15.0 m footprint per stop on right-hand curb lane *_0; terminal layover stops use parking="true" on route <stop> elements -->
+
+    <busStop id="BS01" name="SW Gateway Terminal (B1_OB)"  lane="R09_J11t_J9_0"  startPos="35.00"  endPos="50.00"/>
+    <busStop id="BS02" name="West Core NB (B1_OB)"          lane="R03_J9_J5_0"    startPos="150.00" endPos="165.00"/>
+    <busStop id="BS03" name="Central Core EB (B1_OB, B2)"    lane="R01_J5_J6_0"    startPos="205.00" endPos="220.00"/>
+    <busStop id="BS04" name="NE Core NB (B1_OB, B3)"         lane="R06_J6_J3_0"    startPos="75.00"  endPos="90.00"/>
+    <busStop id="BS05" name="NE Gateway Approach (B1_OB)"    lane="R15_J3_J4t_0"   startPos="60.00"  endPos="75.00"/>
+
+    <busStop id="BS06" name="NE Gateway Terminal (B1_IB)"   lane="R15_J4t_J3_0"   startPos="45.00"  endPos="60.00"/>
+    <busStop id="BS07" name="NE Core SB (B1_IB)"             lane="R06_J3_J6_0"    startPos="120.00" endPos="135.00"/>
+    <busStop id="BS08" name="Central Core WB (B1_IB)"        lane="R01_J6_J5_0"    startPos="205.00" endPos="220.00"/>
+    <busStop id="BS09" name="West Core SB (B1_IB, B3)"       lane="R03_J5_J9_0"    startPos="150.00" endPos="165.00"/>
+    <busStop id="BS10" name="SW Gateway Approach (B1_IB, B2)" lane="R09_J9_J11t_0" startPos="60.00"  endPos="75.00"/>
+
+    <busStop id="BS11" name="NW Residential Terminal (B2)"   lane="R13_J1_J2_0"    startPos="160.00" endPos="175.00"/>
+    <busStop id="BS12" name="North Collector Shared (B2, B3)" lane="R05_J2_J5_0"   startPos="125.00" endPos="140.00"/>
+    <busStop id="BS13" name="East Central Res (B2)"          lane="R08_J6_J8_0"    startPos="205.00" endPos="220.00"/>
+    <busStop id="BS14" name="East Perimeter (B2)"            lane="R17_J8_J12_0"   startPos="145.00" endPos="160.00"/>
+    <busStop id="BS15" name="SE Residential WB (B2)"         lane="R10_J12_J10_0"  startPos="165.00" endPos="180.00"/>
+    <busStop id="BS16" name="South Core WB (B2)"             lane="R02_J10_J9_0"   startPos="205.00" endPos="220.00"/>
+    <busStop id="BS17" name="West Park Connector (B2)"       lane="R21_J11_J7_0"   startPos="215.00" endPos="230.00"/>
+    <busStop id="BS18" name="NW Park Ring (B2)"              lane="R22_J7_J1_0"    startPos="240.00" endPos="255.00"/>
+
+    <busStop id="BS19" name="South Collector Terminal (B3)"  lane="R19_J13_J14_0"  startPos="235.00" endPos="250.00"/>
+    <busStop id="BS20" name="SE Connector NB (B3)"           lane="R12_J14_J10_0"  startPos="67.00"  endPos="82.00"/>
+    <busStop id="BS21" name="East Core NB (B3)"              lane="R04_J10_J6_0"   startPos="150.00" endPos="165.00"/>
+    <busStop id="BS22" name="North Cross Collector (B3)"     lane="R14_J3_J2_0"    startPos="210.00" endPos="225.00"/>
+    <busStop id="BS23" name="SW Connector SB (B3)"           lane="R11_J9_J13_0"   startPos="95.00"  endPos="110.00"/>
+</additional>

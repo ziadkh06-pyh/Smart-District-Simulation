@@ -1,0 +1,56 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*~
+
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+secrets.*
+*credentials*
+*private_key*
+
+# Local runtime databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Generated runtime outputs
+outputs/application_runs/
+outputs/interactive_runs/
+smart_district_sumo/**/run_outputs/
+smart_district_sumo/**/fullday_outputs_generated/
+# Generated artifacts from v5_b1_pilot tests (validation runs only)
+smart_district_sumo/v5_adaptive_signals/v5_b1_pilot/disposable_tcp_test/
+smart_district_sumo/v5_adaptive_signals/v5_b1_pilot/outputs/

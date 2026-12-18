@@ -1,0 +1,121 @@
+{
+  "arrived_passengers": {
+    "count": 1,
+    "max": 46.0,
+    "mean": 46.0,
+    "min": 46.0,
+    "std": 0.0
+  },
+  "avg_bus_delay_min": {
+    "count": 1,
+    "max": 0.05436468590831936,
+    "mean": 0.05436468590831936,
+    "min": 0.05436468590831936,
+    "std": 0.0
+  },
+  "avg_in_vehicle_time_min": {
+    "count": 1,
+    "max": 29.033351462142853,
+    "mean": 29.033351462142853,
+    "min": 29.033351462142853,
+    "std": 0.0
+  },
+  "avg_journey_time_min": {
+    "count": 1,
+    "max": 37.5302514864,
+    "mean": 37.5302514864,
+    "min": 37.5302514864,
+    "std": 0.0
+  },
+  "avg_passenger_queue": {
+    "count": 1,
+    "max": 0.10041551246537396,
+    "mean": 0.10041551246537396,
+    "min": 0.10041551246537396,
+    "std": 0.0
+  },
+  "avg_waiting_time_min": {
+    "count": 1,
+    "max": 8.1104412748,
+    "mean": 8.1104412748,
+    "min": 8.1104412748,
+    "std": 0.0
+  },
+  "boarded_passengers": {
+    "count": 1,
+    "max": 45.0,
+    "mean": 45.0,
+    "min": 45.0,
+    "std": 0.0
+  },
+  "completed_passengers": {
+    "count": 1,
+    "max": 35.0,
+    "mean": 35.0,
+    "min": 35.0,
+    "std": 0.0
+  },
+  "headway_cv": {
+    "count": 1,
+    "max": 0.34090704275781747,
+    "mean": 0.34090704275781747,
+    "min": 0.34090704275781747,
+    "std": 0.0
+  },
+  "load_factor": {
+    "count": 1,
+    "max": 0.01830533596837945,
+    "mean": 0.01830533596837945,
+    "min": 0.01830533596837945,
+    "std": 0.0
+  },
+  "max_journey_time_min": {
+    "count": 1,
+    "max": 47.964083877,
+    "mean": 47.964083877,
+    "min": 47.964083877,
+    "std": 0.0
+  },
+  "max_waiting_time_min": {
+    "count": 1,
+    "max": 19.225000776,
+    "mean": 19.225000776,
+    "min": 19.225000776,
+    "std": 0.0
+  },
+  "min_journey_time_min": {
+    "count": 1,
+    "max": 29.857310888,
+    "mean": 29.857310888,
+    "min": 29.857310888,
+    "std": 0.0
+  },
+  "min_waiting_time_min": {
+    "count": 1,
+    "max": 0.7961022829999962,
+    "mean": 0.7961022829999962,
+    "min": 0.7961022829999962,
+    "std": 0.0
+  },
+  "p95_journey_time_min": {
+    "count": 1,
+    "max": 45.9793944438,
+    "mean": 45.9793944438,
+    "min": 45.9793944438,
+    "std": 0.0
+  },
+  "unboarded_passengers": {
+    "count": 1,
+    "max": 0.0,
+    "mean": 0.0,
+    "min": 0.0,
+    "std": 0.0
+  },
+  "waiting_passengers": {
+    "count": 1,
+    "max": 1.0,
+    "mean": 1.0,
+    "min": 1.0,
+    "std": 0.0
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "net_file": "smart_district_j2_r14_scurve.net.xml",
+  "net_sha256": "9ac10f14c4a34f5aac2053caf1365b36432f8a2feed30464d9520ed237bd2d66",
+  "stops_file": "busStops_j2_r14.add.xml",
+  "stops_sha256": "294f6c2a06641ba6f795882807ffef008d5b934c8de8c305d5e4ef2df1facfa7",
+  "netconvert_stderr": "",
+  "changed_edges": [
+    "R14_J2_J3",
+    "R14_J3_J2"
+  ],
+  "r14_eb_len_m": 436.51,
+  "r14_wb_len_m": 436.51,
+  "bs22_lane": "R14_J3_J2_0",
+  "bs22_startPos": 212.03,
+  "bs22_endPos": 227.03,
+  "bs22_compiled_sumo_xy": [
+    682.0968,
+    871.6
+  ],
+  "bs22_target_sumo_xy": [
+    682.1,
+    871.6
+  ],
+  "bs22_err_m": {
+    "dx": -0.0032,
+    "dy": 0.0
+  },
+  "junctions_verified": 20,
+  "normal_edges_verified": 56,
+  "bus_stops_verified": 23,
+  "routes_verified": 5053,
+  "status": "PASS"
+}

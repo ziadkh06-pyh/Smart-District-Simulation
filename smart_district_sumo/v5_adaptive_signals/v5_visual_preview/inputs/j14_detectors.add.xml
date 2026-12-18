@@ -1,0 +1,4 @@
+<additional>
+    <laneAreaDetector id="det_J14_app_R19" lane="R19_J13_J14_0" pos="440.00" endPos="484.90" vTypes="smart_bus" period="1.0" file="../outputs/det_j14_preview_out.xml"/>
+    <laneAreaDetector id="det_J14_exit_R12" lane="R12_J14_J10_0" pos="0.00" endPos="3.00" vTypes="smart_bus" period="1.0" file="../outputs/det_j14_preview_out.xml"/>
+</additional>

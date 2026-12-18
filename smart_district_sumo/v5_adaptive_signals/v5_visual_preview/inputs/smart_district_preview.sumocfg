@@ -1,0 +1,23 @@
+<configuration>
+    <input>
+        <net-file value="smart_district_e4j.net.xml"/>
+        <route-files value="bus_routes_e4j_p0.rou.xml,routes_S3_peak.rou.xml"/>
+        <additional-files value="busStops.add.xml,j14_detectors.add.xml"/>
+    </input>
+    <gui_only>
+        <gui-settings-file value="preview_viewsettings.xml"/>
+    </gui_only>
+    <time>
+        <begin value="0"/>
+        <end value="7200"/>
+        <step-length value="1.0"/>
+    </time>
+    <processing>
+        <max-depart-delay value="300"/>
+        <collision.action value="warn"/>
+        <collision.check-junctions value="true"/>
+        <device.rerouting.probability value="0.30"/>
+        <device.rerouting.period value="60"/>
+        <device.rerouting.adaptation-steps value="18"/>
+    </processing>
+</configuration>

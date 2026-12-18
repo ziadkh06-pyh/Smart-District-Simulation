@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Transit Network Explorer — Reference Mockup (R2)</title>
+<style>
+  :root{--bg:#151A20;--panel:#202A34;--elev:#26323D;--border:#35414C;--ink:#F4F6F8;--muted:#A4AFBA;--teal:#37B69D;--amber:#E5A94E;--blue:#82ADE2}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1326px;height:663px;overflow:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif}
+  .app{display:flex;width:1326px;height:663px}
+  .rail{width:184px;flex:0 0 184px;background:#1B232C;border-right:1px solid var(--border);padding:14px 14px;display:flex;flex-direction:column}
+  .brand{display:flex;gap:9px;align-items:center;padding:2px 2px 14px}
+  .mark{width:26px;height:26px;border-radius:7px;background:var(--elev);border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+  .brand .name{font-size:13px;font-weight:700;line-height:1.15}
+  .brand .sub{font-size:8.5px;letter-spacing:1.6px;color:var(--muted);font-weight:600}
+  .navlabel{font-size:9.5px;letter-spacing:1.4px;color:#77828E;font-weight:700;margin:12px 4px 7px}
+  .navitem{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:13px;color:var(--muted);margin-bottom:2px}
+  .navitem.active{background:var(--elev);color:var(--ink);box-shadow:inset 2px 0 0 var(--teal)}
+  .spacer{flex:1}
+  .sysrow{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:3px 4px}
+  .sysrow b{color:var(--teal);font-weight:600}
+  .content{flex:1;padding:16px 22px;display:flex;flex-direction:column;overflow:hidden}
+  .head{display:flex;justify-content:space-between;align-items:flex-start}
+  .title{font-size:21px;font-weight:700}
+  .subtitle{font-size:12px;color:var(--muted);margin-top:3px}
+  .note{font-size:11px;color:var(--muted);border:1px solid var(--border);background:var(--panel);border-radius:999px;padding:6px 12px}
+  .body{display:flex;gap:16px;margin-top:14px;flex:1;min-height:0}
+  .mapzone{flex:1;display:flex;flex-direction:column;min-width:0}
+  .toolbar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+  .chip{font-size:12px;font-weight:700;border-radius:999px;padding:6px 14px;border:1px solid var(--border);background:var(--panel);color:var(--muted);cursor:pointer}
+  .chip.on{color:#10171D}
+  .chip small{font-weight:500;opacity:.75}
+  .mapbox{flex:1;background:var(--panel);border:1px solid var(--border);border-radius:12px;position:relative;overflow:hidden}
+  .mapbox svg{width:100%;height:100%;display:block}
+  .mapfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}
+  .panel{width:348px;flex:0 0 348px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;overflow:hidden}
+  .panel h3{font-size:14px;margin-bottom:2px}
+  .panel .sub{font-size:11px;color:var(--muted);margin-bottom:8px}
+  .stoplist{font-size:11.5px;line-height:1.45;color:var(--muted)}
+  .stoplist b{color:var(--ink)}
+  .ix{display:inline-block;font-size:9.5px;font-weight:700;border:1px solid var(--border);background:var(--elev);color:var(--ink);border-radius:999px;padding:1px 7px;margin-left:5px;vertical-align:1px}
+  .secttl{font-size:9.5px;letter-spacing:1.4px;color:var(--muted);font-weight:700;margin:12px 0 6px}
+  .ixlist{font-size:11.5px;line-height:1.9;color:var(--muted)}
+  .ixlist b{color:var(--ink)}
+  .station{margin-top:auto;border-top:1px solid var(--border);padding-top:12px}
+  .station .cap{font-size:9.5px;letter-spacing:1.4px;color:var(--muted);font-weight:700;margin-bottom:5px}
+  .station .nm{font-size:15px;font-weight:700}
+  .station .dt{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+  .capnote{font-size:10px;color:#77828E;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand"><div class="mark"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="3" cy="13" r="1.6" fill="#37B69D"/><circle cx="13" cy="3" r="1.6" fill="#E5A94E"/><path d="M4 12 L8 8 L12 4" stroke="#A4AFBA" stroke-width="1.3" fill="none"/></svg></div>
+    <div><div class="name">Smart District</div><div class="sub">MOBILITY LAB</div></div></div>
+    <div class="navlabel">SIMULATION</div>
+    <div class="navitem">Home</div><div class="navitem">Simulation Center</div>
+    <div class="navlabel">FUTURE PHASES</div>
+    <div class="navitem active">Transit Network</div>
+    <div class="navitem">Run Results</div><div class="navitem">Scenario Comparison</div><div class="navitem">Reports &amp; Export</div>
+    <div class="spacer"></div>
+    <div class="navlabel">SYSTEM STATUS</div>
+    <div class="sysrow"><span>Levels 1–4</span><b>Runnable</b></div>
+    <div class="sysrow"><span>Level 5 SUMO</span><b>Integrated</b></div>
+  </aside>
+
+  <main class="content">
+    <div class="head">
+      <div><div class="title">Transit Network Explorer</div>
+      <div class="subtitle">Bus network preview · V5-B1.6 Accepted profile · no simulation running</div></div>
+      <span class="note">Preview only — Start a run in Simulation Center</span>
+    </div>
+    <div class="body">
+      <section class="mapzone">
+        <div class="toolbar">
+          <span class="chip" data-line="">All lines</span>
+          <span class="chip on" data-line="B1" style="background:#f59e0b;border-color:#f59e0b">B1 <small>10 stops · 2 buses</small></span>
+          <span class="chip" data-line="B2">B2 <small>10 stops · 2 buses</small></span>
+          <span class="chip" data-line="B3">B3 <small>8 stops · 2 buses</small></span>
+          <span style="margin-left:auto;font-size:11px;color:var(--muted)">◉ interchange (5)</span>
+        </div>
+        <div class="mapbox"><svg id="map" viewBox="0 0 680 470" preserveAspectRatio="xMidYMid meet"></svg></div>
+        <div class="mapfoot"><span>Geographic layout from the active network profile · loop arrows show direction of travel</span><span>Routes drawn along real road geometry</span></div>
+      </section>
+
+      <aside class="panel">
+        <h3 id="lineTitle">Line B1 — Bidirectional loop</h3>
+        <div class="sub">2 buses · configured departures B1_1 @ 0 s · B1_2 @ 450 s</div>
+        <div class="stoplist" id="stopList"></div>
+        <div class="capnote">Configured departures — configuration data, not a timetable. Loop times depend on traffic.</div>
+        <div class="secttl">INTERCHANGE STATIONS (5)</div>
+        <div class="ixlist">
+          <div><b>BS03</b> Central Core EB — <span style="color:#f59e0b">B1</span> ⇄ <span style="color:#06b6d4">B2</span></div>
+          <div><b>BS04</b> NE Core NB — <span style="color:#f59e0b">B1</span> ⇄ <span style="color:#e879f9">B3</span></div>
+          <div><b>BS09</b> West Core SB — <span style="color:#f59e0b">B1</span> ⇄ <span style="color:#e879f9">B3</span></div>
+          <div><b>BS10</b> SW Gateway Approach — <span style="color:#f59e0b">B1</span> ⇄ <span style="color:#06b6d4">B2</span></div>
+          <div><b>BS12</b> North Collector Shared — <span style="color:#06b6d4">B2</span> ⇄ <span style="color:#e879f9">B3</span></div>
+        </div>
+        <div class="station">
+          <div class="cap">SELECTED STATION</div>
+          <div class="nm">BS03 · Central Core EB</div>
+          <div class="dt">Road R01 · J5 → J6 (eastbound)<br>Served by <b style="color:#f59e0b">B1</b> and <b style="color:#06b6d4">B2</b> · Stop 3 of 10 on each line<br>Interchange — change lines here</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+<script>
+  // Real default-profile stop coordinates (world metres, from network parser).
+  const STOPS = {
+    BS01:[298,-235,"SW Gateway Terminal"],BS02:[465,-408,"West Core NB"],BS03:[683,-565,"Central Core EB"],
+    BS04:[915,-663,"NE Core NB"],BS05:[987,-855,"NE Gateway Approach"],BS06:[1074,-853,"NE Gateway Terminal"],
+    BS07:[905,-731,"NE Core SB"],BS08:[687,-575,"Central Core WB"],BS09:[455,-402,"West Core SB"],
+    BS10:[382,-245,"SW Gateway Approach"],BS11:[285,-853,"NW Residential Terminal"],BS12:[458,-730,"North Collector Shared"],
+    BS13:[1133,-554,"East Central Res"],BS14:[1334,-382,"East Perimeter"],BS15:[1130,-231,"SE Residential WB"],
+    BS16:[687,-245,"South Core WB"],BS17:[28,-456,"West Park Connector"],BS18:[53,-765,"NW Park Ring"],
+    BS19:[690,2,"South Collector Terminal"],BS20:[931,-82,"SE Connector NB"],BS21:[915,-408,"East Core NB"],
+    BS22:[682,-872,"North Cross Collector"],BS23:[449,-127,"SW Connector SB"]};
+  const ROUTES = {
+    B1:{color:"#f59e0b",stops:["BS01","BS02","BS03","BS04","BS05","BS06","BS07","BS08","BS09","BS10"]},
+    B2:{color:"#06b6d4",stops:["BS11","BS12","BS03","BS13","BS14","BS15","BS16","BS10","BS17","BS18"]},
+    B3:{color:"#e879f9",stops:["BS19","BS20","BS21","BS04","BS22","BS12","BS09","BS23"]}};
+  const INTER = new Set(["BS03","BS04","BS09","BS10","BS12"]);
+  // R2: real edge polylines + road underlay injected at build time from the parser.
+  const UNDERLAY = [[[122,-246],[122,-248],[118,-256],[103,-263],[95,-263],[93,-262]],[[83,-255],[80,-252],[76,-242],[84,-223],[93,-218],[97,-217]],[[109,-218],[111,-219],[118,-224],[122,-231]],[[1274,-842],[1272,-842],[1264,-838],[1260,-832]],[[1300,-808],[1302,-810],[1304,-819],[1297,-836],[1289,-842],[1286,-842]],[[1257,-817],[1257,-814],[1262,-805],[1278,-796],[1288,-798],[1291,-799]],[[470,-565],[900,-565]],[[900,-575],[470,-575]],[[900,-245],[470,-245]],[[470,-235],[900,-235]],[[455,-560],[455,-250]],[[465,-250],[465,-560]],[[915,-250],[915,-560]],[[905,-560],[905,-250]],[[458,-863],[458,-580]],[[462,-580],[462,-863]],[[905,-859],[905,-580]],[[915,-580],[915,-859]],[[449,-571],[65,-542]],[[66,-539],[449,-568]],[[920,-568],[1352,-539]],[[1353,-542],[921,-571]],[[128,-235],[248,-235]],[[248,-242],[128,-242]],[[256,-235],[450,-235]],[[450,-245],[256,-245]],[[920,-238],[1302,-219]],[[1303,-222],[920,-241]],[[442,-7],[461,-229]],[[458,-229],[439,-8]],[[910,-230],[937,-7]],[[941,-8],[913,-230]],[[118,-839],[453,-868]],[[452,-871],[118,-842]],[[467,-868],[900,-868]],[[900,-872],[467,-872]],[[921,-864],[1125,-836]],[[1253,-828],[1134,-845]],[[1126,-846],[922,-873]],[[1133,-838],[1252,-822]],[[1298,-798],[1398,-690],[1360,-547]],[[1363,-546],[1402,-690],[1300,-801]],[[1313,-227],[1360,-532]],[[1357,-533],[1309,-227]],[[1307,-213],[1289,-91],[1160,-22],[947,-2]],[[947,1],[1160,-18],[1291,-89],[1310,-212]],[[447,2],[932,2]],[[932,-2],[447,-2]],[[102,-212],[119,-79],[240,-18],[433,1]],[[433,-2],[240,-22],[121,-81],[105,-212]],[[86,-264],[2,-390],[60,-535]],[[57,-536],[-2,-390],[83,-262]],[[105,-837],[-2,-700],[57,-544]],[[60,-546],[2,-700],[108,-835]],[[113,-848],[141,-999],[410,-1068],[1010,-1068],[1278,-989],[1278,-848]],[[1282,-848],[1282,-991],[1010,-1072],[410,-1072],[139,-1001],[110,-848]],[[110,-848],[109,-845],[108,-842],[107,-840],[105,-837]],[[110,-848],[110,-844],[111,-841],[114,-839],[118,-839]],[[118,-842],[115,-842],[114,-843],[113,-845],[113,-848]],[[118,-842],[115,-842]],[[115,-842],[114,-842],[110,-841],[108,-839],[105,-837]],[[108,-835],[110,-836],[112,-838],[115,-839],[118,-839]],[[108,-835],[110,-838],[111,-841],[112,-844],[113,-848]],[[905,-250],[905,-248],[904,-246],[902,-245],[900,-245]],[[905,-250],[906,-244],[907,-238],[909,-234],[910,-230]],[[908,-250],[909,-245],[911,-241],[915,-239],[920,-238]],[[920,-241],[918,-242],[916,-244],[915,-246],[915,-250]],[[920,-241],[916,-242],[912,-243],[906,-244],[900,-245]],[[920,-241],[915,-241],[912,-239],[910,-235],[910,-230]],[[913,-230],[913,-234],[914,-236],[917,-238],[920,-238]],[[913,-230],[913,-234],[914,-238],[914,-244],[915,-250]],[[913,-230],[911,-235],[909,-239],[905,-241],[900,-242]],[[900,-235],[904,-235],[907,-234],[909,-232],[910,-230]],[[900,-235],[906,-236],[912,-237],[916,-238],[920,-238]],[[900,-238],[905,-239],[909,-241],[911,-245],[912,-250]],[[128,-242],[126,-242],[124,-243],[123,-244],[122,-246]],[[122,-231],[123,-233],[125,-234],[126,-235],[128,-235]],[[122,-231],[123,-234],[123,-238],[123,-242],[122,-246]],[[93,-262],[91,-262],[89,-262],[87,-263],[86,-264]],[[93,-262],[90,-261],[87,-259],[85,-257],[83,-255]],[[83,-262],[84,-260],[84,-259],[84,-257],[83,-255]],[[105,-212],[105,-215],[106,-216],[107,-218],[109,-218]],[[97,-217],[99,-217],[100,-216],[101,-214],[102,-212]],[[97,-217],[100,-217],[103,-217],[106,-218],[109,-218]],[[256,-245],[254,-244],[252,-243],[250,-242],[248,-242]],[[248,-235],[256,-235]],[[1309,-227],[1309,-225],[1307,-223],[1305,-222],[1303,-222]],[[1309,-227],[1307,-213]],[[1310,-212],[1313,-227]],[[1310,-212],[1310,-216]],[[1310,-216],[1309,-219],[1307,-221],[1303,-222]],[[1302,-219],[1305,-218],[1306,-217],[1307,-215],[1307,-213]],[[1302,-219],[1306,-219],[1309,-220],[1312,-223],[1313,-227]],[[439,-8],[438,-5],[437,-3],[435,-2],[433,-2]],[[439,-8],[439,-4],[441,-1],[443,1],[447,2]],[[447,-2],[445,-2],[443,-3],[442,-5],[442,-7]],[[447,-2],[444,-2],[440,-2],[437,-2],[433,-2]],[[433,1],[436,1],[440,1],[444,2],[447,2]],[[433,1],[437,1],[437,1]],[[437,1],[439,-1],[441,-3],[442,-7]],[[947,-2],[944,-2],[943,-3],[941,-5],[941,-8]],[[947,-2],[943,-2],[940,-2],[936,-2],[932,-2]],[[932,2],[936,2],[940,1],[943,1],[947,1]],[[932,2],[936,1],[939,-1],[941,-4],[941,-8]],[[937,-7],[937,-5],[937,-3],[935,-2],[932,-2]],[[937,-7],[938,-3],[940,-1],[943,1],[947,1]],[[467,-872],[452,-871]],[[467,-872],[463,-871],[461,-869],[459,-866],[458,-863]],[[462,-863],[462,-865],[463,-867],[465,-868],[467,-868]],[[462,-863],[461,-866],[459,-869],[456,-871],[452,-871]],[[453,-868],[455,-868],[457,-867],[458,-865],[458,-863]],[[453,-868],[467,-868]],[[922,-873],[915,-874],[909,-873],[904,-872],[900,-872]],[[922,-873],[915,-873],[909,-871],[906,-866],[905,-859]],[[915,-859],[915,-861],[916,-863],[918,-864],[921,-864]],[[912,-859],[911,-864],[909,-868],[905,-871],[900,-872]],[[900,-868],[902,-868],[904,-866],[905,-863],[905,-859]],[[900,-868],[904,-868],[908,-867],[914,-865],[921,-864]],[[1278,-848],[1278,-846],[1277,-844],[1276,-843],[1274,-842]],[[1286,-842],[1284,-843],[1283,-844],[1282,-846],[1282,-848]],[[1286,-842],[1283,-843],[1280,-843],[1277,-843],[1274,-842]],[[1300,-801],[1299,-802],[1298,-804],[1299,-806],[1300,-808]],[[1291,-799],[1293,-800],[1294,-800],[1296,-800],[1298,-798]],[[1291,-799],[1294,-801],[1296,-803],[1298,-805],[1300,-808]],[[1260,-832],[1258,-830],[1257,-829],[1255,-829],[1253,-828]],[[1260,-832],[1258,-829],[1257,-825],[1257,-821],[1257,-817]],[[1252,-822],[1254,-822],[1256,-821],[1257,-819],[1257,-817]],[[1134,-845],[1126,-846]],[[1125,-836],[1127,-836],[1129,-837],[1131,-838],[1133,-838]],[[458,-580],[458,-576],[456,-574],[453,-572],[449,-571]],[[458,-580],[458,-576],[457,-572],[456,-566],[455,-560]],[[458,-580],[459,-575],[461,-571],[465,-569],[470,-568]],[[470,-575],[467,-575],[464,-576],[462,-578],[462,-580]],[[470,-575],[464,-574],[458,-573],[453,-572],[449,-571]],[[470,-572],[465,-571],[461,-569],[459,-565],[458,-560]],[[465,-560],[465,-562],[466,-564],[468,-565],[470,-565]],[[465,-560],[464,-566],[463,-572],[462,-576],[462,-580]],[[462,-560],[461,-565],[459,-568],[455,-570],[449,-571]],[[449,-568],[452,-567],[454,-566],[455,-563],[455,-560]],[[449,-568],[453,-567],[458,-567],[464,-566],[470,-565]],[[449,-568],[455,-569],[459,-571],[461,-575],[462,-580]],[[905,-580],[905,-578],[904,-576],[902,-575],[900,-575]],[[905,-580],[905,-560]],[[908,-580],[909,-575]],[[909,-575],[909,-575],[911,-571],[915,-569],[920,-568]],[[921,-571],[918,-572],[916,-573],[915,-576],[915,-580]],[[921,-571],[917,-572],[912,-573],[906,-574],[900,-575]],[[921,-571],[915,-570],[911,-568],[909,-565],[908,-560]],[[915,-560],[915,-563],[916,-566],[918,-567],[920,-568]],[[915,-560],[915,-580]],[[912,-560],[911,-565]],[[911,-565],[911,-565],[909,-569],[905,-571],[900,-572]],[[900,-565],[902,-565],[904,-564],[905,-562],[905,-560]],[[900,-565],[906,-566],[912,-567],[917,-567],[920,-568]],[[900,-568],[905,-569],[909,-571],[911,-575],[912,-580]],[[65,-542],[63,-542],[62,-543],[61,-544],[60,-546]],[[65,-542],[62,-541],[60,-540],[58,-538],[57,-536]],[[60,-535],[61,-536],[62,-538],[63,-538],[66,-539]],[[60,-535],[61,-538],[61,-540],[61,-543],[60,-546]],[[57,-544],[57,-542],[58,-540],[58,-538],[57,-536]],[[57,-544],[58,-542],[60,-540],[62,-539],[66,-539]],[[1360,-547],[1359,-545],[1358,-543],[1355,-542],[1353,-542]],[[1360,-547],[1359,-543],[1359,-540],[1358,-536],[1357,-533]],[[1360,-532],[1361,-536],[1362,-539],[1362,-543],[1363,-546]],[[1360,-532],[1360,-536]],[[1360,-536],[1359,-539],[1357,-541],[1353,-542]],[[1352,-539],[1355,-538],[1356,-537],[1357,-535],[1357,-533]],[[1352,-539],[1356,-539],[1360,-540],[1362,-543],[1363,-546]],[[455,-250],[455,-248],[454,-246],[452,-245],[450,-245]],[[455,-250],[456,-244],[457,-238],[457,-233],[458,-229]],[[458,-250],[459,-245],[461,-241],[465,-239],[470,-238]],[[470,-245],[468,-245],[466,-246],[465,-248],[465,-250]],[[470,-245],[450,-245]],[[470,-242],[465,-241]],[[465,-241],[465,-241],[461,-239],[459,-235],[458,-229]],[[461,-229],[462,-232],[463,-234],[466,-235],[470,-235]],[[461,-229],[462,-233],[463,-238],[464,-244],[465,-250]],[[461,-229],[460,-235],[458,-238],[455,-241],[450,-242]],[[450,-235],[453,-235],[456,-234],[457,-232],[458,-229]],[[450,-235],[470,-235]],[[450,-238],[455,-239]],[[455,-239],[455,-239],[459,-241],[461,-245],[462,-250]]];
+  const ROUTE_PTS = {B1:[[[128,-235],[248,-235]],[[256,-235],[450,-235]],[[465,-250],[465,-560]],[[470,-565],[900,-565]],[[915,-580],[915,-859]],[[921,-864],[1125,-836]],[[1133,-838],[1252,-822]],[[1257,-817],[1257,-814],[1262,-805],[1269,-799],[1278,-796],[1288,-798],[1291,-799]],[[1300,-808],[1302,-810],[1304,-819],[1302,-829],[1297,-836],[1289,-842],[1286,-842]],[[1274,-842],[1272,-842],[1264,-838],[1260,-832]],[[1253,-828],[1134,-845]],[[1126,-846],[922,-873]],[[905,-859],[905,-580]],[[900,-575],[470,-575]],[[455,-560],[455,-250]],[[450,-245],[256,-245]],[[248,-242],[128,-242]],[[122,-246],[122,-248],[118,-256],[111,-261],[103,-263],[95,-263],[93,-262]],[[83,-255],[80,-252],[76,-242],[78,-232],[84,-223],[93,-218],[97,-217]],[[109,-218],[111,-219],[118,-224],[122,-231]]],B2:[[[118,-839],[453,-868]],[[458,-863],[458,-580]],[[470,-565],[900,-565]],[[920,-568],[1352,-539]],[[1357,-533],[1309,-227]],[[1303,-222],[920,-241]],[[900,-245],[470,-245]],[[450,-245],[256,-245]],[[248,-242],[128,-242]],[[122,-246],[122,-248],[118,-256],[111,-261],[103,-263],[95,-263],[93,-262]],[[86,-264],[2,-390],[60,-535]],[[60,-546],[2,-700],[108,-835]]],B3:[[[447,2],[932,2]],[[941,-8],[913,-230]],[[915,-250],[915,-560]],[[915,-580],[915,-859]],[[900,-872],[467,-872]],[[458,-863],[458,-580]],[[455,-560],[455,-250]],[[458,-229],[439,-8]]]};
+  // Paired directional stops are drawn offset perpendicular to their road (data unchanged).
+  const PAIR_OFF = {BS02:[-7,-6],BS09:[7,6],BS03:[-8,-6],BS08:[8,6]};
+  // Fit the COMPLETE edge extent (x -1.8..1401.8, y -1071.6..1.6) with margin —
+  // the previous Y0=-920 clipped the bottommost road below the viewBox.
+  const X0=-40,X1=1445,Y0=-1115,Y1=45,W=680,H=470,PAD=26;
+  const px=x=>PAD+(x-X0)/(X1-X0)*(W-2*PAD);
+  const py=y=>PAD+(Y1-y)/(Y1-Y0)*(H-2*PAD);
+  const svg=document.getElementById('map');
+  const NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
+  svg.appendChild(el('rect',{x:8,y:8,width:W-16,height:H-16,rx:10,fill:'#1B232C',stroke:'#2B3641'}));
+  // Road underlay (all normal+internal edges, faint) beneath the routes.
+  for(const pts of UNDERLAY){
+    svg.appendChild(el('polyline',{points:pts.map(p=>`${px(p[0]).toFixed(1)},${py(p[1]).toFixed(1)}`).join(' '),
+      fill:'none',stroke:'#33414F','stroke-width':2.2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+  }
+  const selected='B1';
+  const flatRoutes={};
+  for(const [line,r] of Object.entries(ROUTES)){
+    const dim = line!==selected;
+    const flat=[];
+    for(const edgePts of ROUTE_PTS[line]){
+      svg.appendChild(el('polyline',{points:edgePts.map(p=>`${px(p[0]).toFixed(1)},${py(p[1]).toFixed(1)}`).join(' '),
+        fill:'none',stroke:r.color,'stroke-width':dim?4:6,'stroke-linejoin':'round','stroke-linecap':'round',opacity:dim?0.58:1}));
+      for(const p of edgePts){ if(!flat.length || flat[flat.length-1][0]!==p[0] || flat[flat.length-1][1]!==p[1]) flat.push(p); }
+    }
+    flatRoutes[line]=flat;
+  }
+  // Direction arrows: two per route, on long segments away from stops.
+  function drawArrows(line){
+    const r=ROUTES[line], dim=line!==selected, pts=flatRoutes[line].map(p=>[px(p[0]),py(p[1])]);
+    const cum=[0]; let total=0;
+    for(let i=1;i<pts.length;i++){ total+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]); cum.push(total); }
+    const stopsPx=r.stops.map(s=>{const o=PAIR_OFF[s]||[0,0];return [px(STOPS[s][0])+o[0],py(STOPS[s][1])+o[1]];});
+    for(const frac of [0.33,0.66]){
+      let target=frac*total, placed=null;
+      for(let shift=0; shift<=0.12 && !placed; shift+=0.03){
+        for(const cand of [frac+shift, frac-shift]){
+          const d=cand*total; let i=1; while(i<cum.length-1 && cum[i]<d) i++;
+          const segLen=cum[i]-cum[i-1]||1, t=(d-cum[i-1])/segLen;
+          const ax=pts[i-1][0]+t*(pts[i][0]-pts[i-1][0]), ay=pts[i-1][1]+t*(pts[i][1]-pts[i-1][1]);
+          const nearStop=stopsPx.some(([sx,sy])=>Math.hypot(sx-ax,sy-ay)<34);
+          if(!nearStop && segLen>=28){ placed={ax,ay,ang:Math.atan2(pts[i][1]-pts[i-1][1],pts[i][0]-pts[i-1][0])*180/Math.PI}; break; }
+        }
+      }
+      if(placed) svg.appendChild(el('path',{d:`M ${placed.ax} ${placed.ay} l -11 -6 l 4 6 l -4 6 Z`,fill:dim?r.color:'#10171D',opacity:dim?0.58:1,transform:`rotate(${placed.ang} ${placed.ax} ${placed.ay})`}));
+    }
+  }
+  for(const line of Object.keys(ROUTES)) drawArrows(line);
+  // Stop dots (paired stops drawn offset) + collision-aware labels.
+  const placedRects=[];
+  function rectsOverlap(a,b){return a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];}
+  function segDist(px_,py_,ax,ay,bx,by){
+    const dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy||1;
+    let t=((px_-ax)*dx+(py_-ay)*dy)/L2; t=Math.max(0,Math.min(1,t));
+    return Math.hypot(px_-(ax+t*dx),py_-(ay+t*dy));
+  }
+  const allSegs=[];
+  for(const line of Object.keys(ROUTES)){ const pts=flatRoutes[line].map(p=>[px(p[0]),py(p[1])]);
+    for(let i=1;i<pts.length;i++) allSegs.push([pts[i-1],pts[i]]); }
+  for(const [id,[x,y,name]] of Object.entries(STOPS)){
+    const o=PAIR_OFF[id]||[0,0];
+    const cx=px(x)+o[0], cy=py(y)+o[1], inter=INTER.has(id), sel=id==='BS03';
+    if(inter){
+      svg.appendChild(el('circle',{cx,cy,r:sel?9:8,fill:'#F4F6F8',stroke:'#10171D','stroke-width':2}));
+      svg.appendChild(el('circle',{cx,cy,r:4,fill:'#10171D'}));
+    } else {
+      const lines=Object.entries(ROUTES).filter(([l,r])=>r.stops.includes(id)).map(([l])=>l);
+      svg.appendChild(el('circle',{cx,cy,r:sel?7:5.5,fill:ROUTES[lines[0]].color,stroke:'#10171D','stroke-width':2}));
+    }
+    if(sel) svg.appendChild(el('circle',{cx,cy,r:15,fill:'none',stroke:'#F4F6F8','stroke-width':1.6,'stroke-dasharray':'4 3'}));
+    // Candidate label offsets; first with no label/line/stop collision wins.
+    let cands=[[11,4],[-11,4],[11,-11],[-11,-13],[0,17],[0,-15],[14,12],[-14,14]];
+    if(id==='BS06') cands=[[11,-15],...cands];
+    if(id==='BS05') cands=[[11,19],...cands];
+    const wdt=id.length*7+8, hgt=14;
+    let chosen=null;
+    for(const [dx,dy] of cands){
+      const lx=cx+dx, ly=cy+dy, anchor=dx<0?'end':'start';
+      const rx0=anchor==='end'?lx-wdt:lx, rect=[rx0,ly-hgt/2,rx0+wdt,ly+hgt/2];
+      const hitStop=Object.entries(STOPS).some(([oid,[ox,oy]])=>{const oo=PAIR_OFF[oid]||[0,0];const sx=px(ox)+oo[0],sy=py(oy)+oo[1];return !(rect[2]<sx-6||rect[0]>sx+6||rect[3]<sy-6||rect[1]>sy+6);});
+      const hitLabel=placedRects.some(r=>rectsOverlap([rect[0]-3,rect[1]-3,rect[2]+3,rect[3]+3],r));
+      const ccx=(rect[0]+rect[2])/2, ccy=(rect[1]+rect[3])/2;
+      const hitLine=allSegs.some(([a,b])=>segDist(ccx,ccy,a[0],a[1],b[0],b[1])<9);
+      if(!hitStop&&!hitLabel&&!hitLine){ chosen={lx,ly,anchor,rect}; break; }
+    }
+    if(!chosen){ const [dx,dy]=cands[0]; chosen={lx:cx+dx,ly:cy+dy,anchor:dx<0?'end':'start',rect:[cx+dx,cy+dy-hgt/2,cx+dx+wdt,cy+dy+hgt/2]}; }
+    placedRects.push(chosen.rect);
+    if(sel){
+      // Solid backing behind the selected station's expanded label.
+      const nm=name, nw=nm.length*6.2+10;
+      svg.appendChild(el('rect',{x:chosen.lx-4,y:chosen.ly+8,width:nw,height:16,rx:4,fill:'#202A34',stroke:'#35414C'}));
+      svg.appendChild(el('text',{x:chosen.lx,y:chosen.ly+20,fill:'#F4F6F8','font-size':10,'font-family':'Segoe UI'},nm));
+    }
+    svg.appendChild(el('text',{x:chosen.lx,y:chosen.ly,fill:sel?'#F4F6F8':'#A4AFBA','font-size':sel?13:11,'font-weight':sel?'700':'600','font-family':'Segoe UI','text-anchor':chosen.anchor},id));
+  }
+  const list=document.getElementById('stopList');
+  ROUTES.B1.stops.forEach((s,i)=>{
+    const d=document.createElement('div');
+    const ix=INTER.has(s)?` <span class="ix">⇄ ${Object.entries(ROUTES).filter(([l,r])=>l!=='B1'&&r.stops.includes(s)).map(([l])=>l).join(', ')}</span>`:'';
+    d.innerHTML=`${i+1}. <b>${s}</b> ${STOPS[s][2]}${ix}`;
+    if(s==='BS03') d.style.color='#F4F6F8';
+    list.appendChild(d);
+  });
+</script>
+</body>
+</html>

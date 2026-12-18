@@ -1,0 +1,28 @@
+{
+  "demand": {
+    "arrival_distribution": "[PENDING_TEAM_LEADER_APPROVAL]",
+    "arrival_rates_per_min": "[PENDING_TEAM_LEADER_APPROVAL]",
+    "od_matrix": "[PENDING_TEAM_LEADER_APPROVAL]",
+    "terminal_boarding_policy": "[PENDING_TEAM_LEADER_APPROVAL]"
+  },
+  "dwell": {
+    "alighting_time_per_passenger_s": "[PENDING_TEAM_LEADER_APPROVAL]",
+    "base_dwell_s": 25.0,
+    "boarding_time_per_passenger_s": "[PENDING_TEAM_LEADER_APPROVAL]",
+    "door_count": "[PENDING_TEAM_LEADER_APPROVAL]"
+  },
+  "fleet": {
+    "bus_capacity": 80,
+    "departure_schedule_min": "[PENDING_TEAM_LEADER_APPROVAL]",
+    "fleet_size": 6,
+    "initial_positions": "[PENDING_TEAM_LEADER_APPROVAL]",
+    "operating_speed_kmh": 30.0,
+    "terminal_layover_min": 10.0
+  },
+  "simulation": {
+    "base_seed": 142,
+    "duration_min": 180.0,
+    "num_repeats": 10,
+    "sampling_interval_min": 0.5
+  }
+}

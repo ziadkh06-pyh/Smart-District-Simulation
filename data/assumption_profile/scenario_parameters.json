@@ -1,0 +1,298 @@
+{
+  "apply_order_for_s5": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "scenarios": {
+    "S0": {
+      "name": "Baseline illustrative",
+      "deltas": {}
+    },
+    "S1": {
+      "name": "Signal Priority",
+      "deltas": {
+        "route_data": {
+          "signals": [
+            {
+              "segment_index": 3,
+              "cycle_min": 1.5,
+              "green_ratio": 0.65,
+              "saturation_ratio": 0.45
+            },
+            {
+              "segment_index": 7,
+              "cycle_min": 1.5,
+              "green_ratio": 0.65,
+              "saturation_ratio": 0.45
+            },
+            {
+              "segment_index": 11,
+              "cycle_min": 1.5,
+              "green_ratio": 0.65,
+              "saturation_ratio": 0.45
+            },
+            {
+              "segment_index": 15,
+              "cycle_min": 1.5,
+              "green_ratio": 0.65,
+              "saturation_ratio": 0.45
+            }
+          ]
+        }
+      }
+    },
+    "S2": {
+      "name": "Dedicated Bus Lane",
+      "deltas": {
+        "route_data": {
+          "segments": [
+            {
+              "segment_index": 0,
+              "from_stop_id": "ST01",
+              "to_stop_id": "ST02",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 1,
+              "from_stop_id": "ST02",
+              "to_stop_id": "ST03",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 2,
+              "from_stop_id": "ST03",
+              "to_stop_id": "ST04",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 3,
+              "from_stop_id": "ST04",
+              "to_stop_id": "ST05",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 4,
+              "from_stop_id": "ST05",
+              "to_stop_id": "ST06",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 5,
+              "from_stop_id": "ST06",
+              "to_stop_id": "ST07",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 6,
+              "from_stop_id": "ST07",
+              "to_stop_id": "ST08",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 7,
+              "from_stop_id": "ST08",
+              "to_stop_id": "ST09",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 8,
+              "from_stop_id": "ST09",
+              "to_stop_id": "ST10",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 9,
+              "from_stop_id": "ST10",
+              "to_stop_id": "ST11",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 10,
+              "from_stop_id": "ST11",
+              "to_stop_id": "ST12",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 11,
+              "from_stop_id": "ST12",
+              "to_stop_id": "ST13",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 12,
+              "from_stop_id": "ST13",
+              "to_stop_id": "ST14",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 13,
+              "from_stop_id": "ST14",
+              "to_stop_id": "ST15",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 14,
+              "from_stop_id": "ST15",
+              "to_stop_id": "ST16",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 15,
+              "from_stop_id": "ST16",
+              "to_stop_id": "ST17",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 16,
+              "from_stop_id": "ST17",
+              "to_stop_id": "ST18",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 17,
+              "from_stop_id": "ST18",
+              "to_stop_id": "ST19",
+              "distance_km": 0.5263157894736842,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            },
+            {
+              "segment_index": 18,
+              "from_stop_id": "ST19",
+              "to_stop_id": "ST20",
+              "distance_km": 0.526315789473685,
+              "outbound_volume": 320,
+              "inbound_volume": 320,
+              "outbound_capacity": 1000,
+              "inbound_capacity": 1000
+            }
+          ]
+        }
+      }
+    },
+    "S3": {
+      "name": "Increased Bus Fleet",
+      "deltas": {
+        "config": {
+          "fleet": {
+            "fleet_size": 8,
+            "initial_positions": [
+              0,
+              0,
+              0,
+              0,
+              19,
+              19,
+              19,
+              19
+            ],
+            "departure_schedule_min": [
+              0,
+              10,
+              20,
+              30,
+              0,
+              10,
+              20,
+              30
+            ]
+          }
+        }
+      }
+    },
+    "S4": {
+      "name": "Electronic Payment",
+      "deltas": {
+        "config": {
+          "dwell": {
+            "boarding_time_per_passenger_s": 2,
+            "alighting_time_per_passenger_s": 1.5
+          }
+        }
+      }
+    },
+    "S5": {
+      "name": "Combined S1-S4",
+      "compose_from": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "conflict_resolution_rule": "deduplicate_identical_reject_conflicting",
+      "deltas": {}
+    }
+  }
+}

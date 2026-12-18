@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simulation Results — Passenger Service Analytics (Screen 1)</title>
+<style>
+  :root{
+    --bg:#151A20; --panel:#202A34; --elev:#26323D; --border:#35414C;
+    --ink:#F4F6F8; --muted:#A4AFBA; --teal:#37B69D; --amber:#E5A94E; --blue:#82ADE2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1326px;height:663px;overflow:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .app{display:flex;width:1326px;height:663px}
+  /* ── Left rail (unchanged application navigation) ── */
+  .rail{width:208px;flex:0 0 208px;background:#1B232C;border-right:1px solid var(--border);display:flex;flex-direction:column;padding:14px 14px 12px}
+  .brand{display:flex;align-items:center;gap:9px;padding:2px 2px 16px}
+  .brand .mark{width:26px;height:26px;border-radius:7px;background:var(--elev);border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+  .brand .name{font-size:13px;font-weight:700;line-height:1.15}
+  .brand .sub{font-size:8.5px;letter-spacing:1.6px;color:var(--muted);font-weight:600}
+  .navlabel{font-size:9.5px;letter-spacing:1.4px;color:#77828E;font-weight:700;margin:12px 4px 7px}
+  .navitem{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:13px;color:var(--muted);margin-bottom:2px}
+  .navitem .ico{width:16px;height:16px;flex:0 0 16px;opacity:.85}
+  .navitem.active{background:var(--elev);color:var(--ink);box-shadow:inset 2px 0 0 var(--teal)}
+  .railspacer{flex:1}
+  .sysrow{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:3px 4px}
+  .sysrow b{color:var(--teal);font-weight:600}
+  /* ── Content ── */
+  .content{flex:1;padding:16px 24px 0 24px;overflow:hidden}
+  .header{display:flex;justify-content:space-between;align-items:flex-start}
+  .title{font-size:21px;font-weight:700;letter-spacing:.1px}
+  .subtitle{font-size:12px;color:var(--muted);margin-top:3px}
+  .subtitle .dot{color:#5C6A77;margin:0 2px}
+  .actions{display:flex;align-items:center;gap:10px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--amber);
+        border:1px solid #5A4A2E;background:#2B2419;border-radius:999px;padding:5px 11px}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--amber);display:block}
+  .btn{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;border-radius:8px;
+       padding:8px 13px;border:1px solid var(--border);background:var(--elev);color:var(--ink)}
+  .btn.ghost{background:transparent;color:var(--muted);font-weight:500}
+  /* ── Hero editorial composition ── */
+  .hero{display:flex;align-items:stretch;margin-top:20px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+  .hero-featured{flex:0 0 330px;padding-right:26px}
+  .overline{font-size:10px;letter-spacing:1.5px;font-weight:700}
+  .hero-featured .overline{color:var(--amber)}
+  .big-num{font-size:58px;font-weight:700;line-height:1.04;margin-top:6px;letter-spacing:-.5px}
+  .big-num .unit{font-size:22px;color:var(--muted);font-weight:600;margin-left:4px}
+  .hero-sub{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.45}
+  .hero-sub b{color:var(--ink);font-weight:600}
+  .hero-supports{flex:1;display:flex}
+  .support{flex:1;padding:2px 22px 0;border-left:1px solid var(--border)}
+  .support .overline{color:var(--muted)}
+  .support .num{font-size:31px;font-weight:700;margin-top:8px;letter-spacing:-.3px}
+  .support .num .unit{font-size:14px;color:var(--muted);font-weight:600}
+  .support .cap{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+  .c-teal{color:var(--teal)} .c-blue{color:var(--blue)} .c-amber{color:var(--amber)}
+  /* ── Primary chart panel ── */
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;margin-top:18px;padding:18px 22px 14px}
+  .panel-head{display:flex;justify-content:space-between;align-items:flex-start}
+  .panel-title{font-size:17px;font-weight:700}
+  .panel-sub{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .viewall{font-size:12px;color:var(--teal);font-weight:600;text-decoration:none;white-space:nowrap;margin-top:2px}
+  .plot{position:relative;margin-top:16px}
+  .gridlines{position:absolute;left:52px;right:196px;top:0;bottom:24px;pointer-events:none}
+  .gridlines i{position:absolute;top:0;bottom:0;width:1px;background:#2B3641}
+  .row{display:grid;grid-template-columns:52px 1fr 196px;align-items:center;height:29px;position:relative;z-index:1}
+  .stop{font-family:Consolas,monospace;font-size:12.5px;color:var(--muted);text-align:right;padding-right:12px}
+  .track{position:relative}
+  .bar{height:13px;border-radius:3px;background:linear-gradient(90deg,#D9973B,var(--amber))}
+  .bar.tealbar{background:linear-gradient(90deg,#2E9B85,var(--teal))}
+  .valwrap{display:flex;align-items:center;gap:8px;padding-left:10px}
+  .val{font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .badge{font-size:10px;font-weight:600;color:var(--muted);background:var(--elev);border:1px solid var(--border);
+         border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .badge.low{color:var(--amber);border-color:#5A4A2E;background:#2B2419}
+  .axis{position:relative;margin-left:52px;margin-right:196px;height:22px}
+  .axis span{position:absolute;top:4px;transform:translateX(-50%);font-size:10.5px;color:#77828E;font-family:Consolas,monospace}
+  .axis-title{text-align:center;font-size:10.5px;color:#77828E;margin-top:1px}
+  .footnote{font-size:10.5px;color:#77828E;margin-top:6px}
+  .footnote b{color:var(--amber);font-weight:600}
+  .scrollhint{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+  .scrollhint .lbl{font-size:10px;letter-spacing:1.5px;color:#77828E;font-weight:700}
+  .scrollhint .arr{font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Left navigation rail (unchanged) -->
+  <aside class="rail">
+    <div class="brand">
+      <div class="mark">
+        <svg width="15" height="15" viewBox="0 0 16 16"><circle cx="3" cy="13" r="1.6" fill="#37B69D"/><circle cx="13" cy="3" r="1.6" fill="#E5A94E"/><path d="M4 12 L8 8 L12 4" stroke="#A4AFBA" stroke-width="1.3" fill="none"/></svg>
+      </div>
+      <div><div class="name">Smart District</div><div class="sub">MOBILITY LAB</div></div>
+    </div>
+    <div class="navlabel">SIMULATION</div>
+    <div class="navitem"><svg class="ico" viewBox="0 0 16 16"><path d="M3 13V6l5-3 5 3v7" stroke="#A4AFBA" fill="none" stroke-width="1.3"/></svg>Home</div>
+    <div class="navitem"><svg class="ico" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="2" stroke="#A4AFBA" fill="none" stroke-width="1.3"/><path d="M3 8h10M8 3v10" stroke="#A4AFBA" stroke-width="1.1"/></svg>Simulation Center</div>
+    <div class="navlabel">FUTURE PHASES</div>
+    <div class="navitem active"><svg class="ico" viewBox="0 0 16 16"><path d="M3 13V4M3 4h9l-2.5 3L12 10H3" stroke="#37B69D" fill="none" stroke-width="1.3"/></svg>Run Results</div>
+    <div class="navitem"><svg class="ico" viewBox="0 0 16 16"><path d="M5 3v10M11 3v10M5 8h6" stroke="#A4AFBA" stroke-width="1.3"/></svg>Scenario Comparison</div>
+    <div class="navitem"><svg class="ico" viewBox="0 0 16 16"><path d="M4 13V7M8 13V3M12 13v-4" stroke="#A4AFBA" stroke-width="1.6"/></svg>Reports &amp; Export</div>
+    <div class="railspacer"></div>
+    <div class="navlabel">SYSTEM STATUS</div>
+    <div class="sysrow"><span>Levels 1–4</span><b>Runnable</b></div>
+    <div class="sysrow"><span>Level 5 SUMO</span><b>Integrated</b></div>
+  </aside>
+
+  <!-- Results content -->
+  <main class="content">
+    <div class="header">
+      <div>
+        <div class="title">Simulation Results</div>
+        <div class="subtitle">Level 5 — Smart District Traffic Network<span class="dot">·</span>S3<span class="dot">·</span>Stopped at 1,640 s of 7,200 s configured (22.8% coverage)</div>
+      </div>
+      <div class="actions">
+        <span class="pill"><i></i>Stopped — Partial</span>
+        <span class="btn ghost">Browse Historical Runs</span>
+        <span class="btn">←&nbsp; Back to Live Simulation</span>
+      </div>
+    </div>
+
+    <!-- Hero: one featured metric + three supporting metrics -->
+    <section class="hero">
+      <div class="hero-featured">
+        <div class="overline">AVERAGE PASSENGER WAITING TIME</div>
+        <div class="big-num">6.7<span class="unit">min</span></div>
+        <div class="hero-sub">Mean total time spent waiting to board<br><b>n = 38</b> completed journeys</div>
+      </div>
+      <div class="hero-supports">
+        <div class="support">
+          <div class="overline">COMPLETED JOURNEYS</div>
+          <div class="num c-teal">38<span class="unit"> / 38</span></div>
+          <div class="cap">All departed passengers<br>completed their journeys</div>
+        </div>
+        <div class="support">
+          <div class="overline">AVERAGE JOURNEY</div>
+          <div class="num c-blue">9.7<span class="unit">min</span></div>
+          <div class="cap">Door-to-door, completed<br>journeys</div>
+        </div>
+        <div class="support">
+          <div class="overline">P95 WAITING TIME</div>
+          <div class="num c-amber">10.9<span class="unit">min</span></div>
+          <div class="cap">95th percentile — the<br>longest waits</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary visualization -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Where Do Passengers Wait the Longest?</div>
+          <div class="panel-sub">Average waiting time before boarding · minutes · completed journeys, worst first</div>
+        </div>
+        <a class="viewall" href="#">View all stops →</a>
+      </div>
+      <div class="plot">
+        <div class="gridlines"><i style="left:0%"></i><i style="left:20%"></i><i style="left:40%"></i><i style="left:60%"></i><i style="left:80%"></i><i style="left:100%"></i></div>
+        <div class="row"><div class="stop">BS10</div><div class="track"><div class="bar" style="width:97%"></div></div><div class="valwrap"><span class="val">9.7 min</span><span class="badge">n = 3</span></div></div>
+        <div class="row"><div class="stop">BS21</div><div class="track"><div class="bar" style="width:96%"></div></div><div class="valwrap"><span class="val">9.6 min</span><span class="badge low">n = 1 · low sample</span></div></div>
+        <div class="row"><div class="stop">BS12</div><div class="track"><div class="bar" style="width:82%"></div></div><div class="valwrap"><span class="val">8.2 min</span><span class="badge">n = 6</span></div></div>
+        <div class="row"><div class="stop">BS08</div><div class="track"><div class="bar" style="width:79%"></div></div><div class="valwrap"><span class="val">7.9 min</span><span class="badge low">n = 2 · low sample</span></div></div>
+        <div class="row"><div class="stop">BS17</div><div class="track"><div class="bar" style="width:75%"></div></div><div class="valwrap"><span class="val">7.5 min</span><span class="badge low">n = 1 · low sample</span></div></div>
+        <div class="row"><div class="stop">BS20</div><div class="track"><div class="bar" style="width:75%"></div></div><div class="valwrap"><span class="val">7.5 min</span><span class="badge low">n = 1 · low sample</span></div></div>
+        <div class="axis"><span style="left:0%">0</span><span style="left:20%">2</span><span style="left:40%">4</span><span style="left:60%">6</span><span style="left:80%">8</span><span style="left:100%">10</span></div>
+        <div class="axis-title">Average waiting time (minutes)</div>
+      </div>
+      <div class="footnote"><b>How to read:</b> bar length is waiting-time magnitude. The badge is the sample size behind each average — stops with <b>n ≤ 2</b> are low-sample and should not be ranked on their own.</div>
+    </section>
+
+    <div class="scrollhint"><span class="lbl">PASSENGER SERVICE DETAIL</span><span class="arr">Waiting distribution · Bus lines · Journey times&nbsp;&nbsp;↓</span></div>
+  </main>
+</div>
+</body>
+</html>
